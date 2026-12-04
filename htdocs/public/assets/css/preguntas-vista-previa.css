@@ -1,0 +1,31 @@
+/* Vista previa del estudiante (gestión de preguntas). Usa la paleta de preguntas.css (--kh-*). */
+#modalVistaPrevia .vp-contenido {
+    --juego-acento: var(--kh-cobalto, #1f4fd8);
+    background: linear-gradient(135deg, var(--kh-abismo, #0a1b4a), var(--kh-marino, #12307a));
+    color: #fff; border: 0; border-radius: 14px; overflow: hidden;
+}
+#modalVistaPrevia .vp-cabecera { border-bottom: 0; padding: 14px 20px 10px; align-items: center; gap: 12px; flex-wrap: wrap; }
+#modalVistaPrevia .modal-title { font-weight: 700; letter-spacing: .01em; }
+.vp-insignia { display: inline-block; padding: 4px 12px; border-radius: 999px; background: var(--kh-celeste, #4cc3f5); color: var(--kh-abismo, #0a1b4a); font-size: .8rem; font-weight: 700; }
+.vp-dispositivos { display: inline-flex; gap: 6px; margin-left: auto; }
+.vp-dispositivos button { border: 1px solid rgba(255, 255, 255, .45); border-radius: 8px; padding: 4px 12px; background: transparent; color: #fff; font-size: .85rem; font-weight: 600; }
+.vp-dispositivos button:hover { background: rgba(255, 255, 255, .12); }
+.vp-dispositivos button.activo { background: #fff; color: var(--kh-abismo, #0a1b4a); border-color: #fff; }
+.vp-barra { display: block; height: 3px; background: var(--kh-celeste, #4cc3f5); }
+.vp-barra span { display: none; }
+#modalVistaPrevia .modal-body { padding: 18px 20px; }
+.vp-escenario { display: flex; justify-content: center; }
+.vp-pantalla { width: 100%; max-width: 900px; background: var(--kh-hielo, #eef4fc); color: var(--kh-texto, #0f1f45); border: 1px solid var(--kh-linea, #c9d8ee);
+    border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(0, 0, 0, .3); transition: max-width .25s; }
+.vp-escenario[data-dispositivo="telefono"] .vp-pantalla { max-width: 390px; }
+.vp-enunciado { margin: 0; padding: 18px 20px; background: linear-gradient(180deg, #f7faff, var(--kh-hielo, #eef4fc)); border-bottom: 1px solid var(--kh-linea, #c9d8ee);
+    text-align: center; font-size: 1.3rem; font-weight: 700; line-height: 1.3; word-break: break-word; }
+.vp-juego { padding: 18px 14px 22px; background: #fff; }
+.vp-resultado { margin: 0; padding: 12px 14px; background: #e6f6ef; border-top: 1px solid #b6e3d2; color: #0b6b49; font-weight: 600; text-align: center; }
+#modalVistaPrevia .modal-footer { border-top: 0; justify-content: center; gap: 8px; }
+#modalVistaPrevia .modal-footer .btn { font-weight: 600; border-radius: 8px; }
+.vp-boton { border: 1px solid rgba(255, 255, 255, .6); background: transparent; color: #fff; }
+.vp-boton:hover, .vp-boton:focus-visible { background: #fff; color: var(--kh-abismo, #0a1b4a); border-color: #fff; }
+.vp-boton-celeste { border: 1px solid var(--kh-celeste, #4cc3f5); background: var(--kh-celeste, #4cc3f5); color: var(--kh-abismo, #0a1b4a); }
+.vp-boton-celeste:hover, .vp-boton-celeste:focus-visible { background: #fff; border-color: #fff; color: var(--kh-abismo, #0a1b4a); }
+.vp-nota { margin: 10px 0 0; text-align: center; font-size: .8rem; color: rgba(255, 255, 255, .75); }

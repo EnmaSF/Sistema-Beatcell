@@ -1,0 +1,739 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.taller-contenedor {
+    max-width: 1450px;
+    margin: 24px auto;
+    padding: 0 28px 32px;
+    color: #15243b;
+}
+
+.taller-encabezado {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+    padding: 0 0 20px;
+    border-bottom: 1px solid #dbe3ef;
+}
+
+.taller-etiquetas {
+    display: flex;
+    gap: 9px;
+    align-items: center;
+    font-size: 12px;
+    color: #55708e;
+}
+
+.taller-etiquetas span:first-child {
+    background: #dff8ec;
+    color: #087c58;
+    border-radius: 6px;
+    padding: 5px 9px;
+    font-weight: 700;
+}
+
+.taller-encabezado h1 {
+    font-size: clamp(21px,2vw,29px);
+    line-height: 1.25;
+    margin: 9px 0 7px;
+    color: #091a36;
+}
+
+.taller-encabezado p {
+    margin: 0;
+    color: #566b85;
+    font-size: 14px;
+}
+
+.taller-modos {
+    display: flex;
+    flex-shrink: 0;
+    gap: 5px;
+    padding: 5px;
+    border: 1px solid #d9e2ef;
+    border-radius: 12px;
+    background: #f4f7fb;
+}
+
+.modo-boton {
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    padding: 10px 12px;
+    font-size: 12px;
+    color: #30435d;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.modo-boton.activo {
+    background: white;
+    color: #1456c8;
+    box-shadow: 0 1px 4px #172d4b1a;
+}
+
+.taller-distribucion {
+    display: grid;
+    grid-template-columns: minmax(0,1.8fr) minmax(280px,.88fr);
+    gap: 22px;
+    margin-top: 20px;
+    align-items: start;
+}
+
+.pcb-panel {
+    background: #050b1e;
+    color: #d9e8ff;
+    border: 1px solid #172644;
+    border-radius: 15px;
+    padding: 12px;
+    box-shadow: 0 8px 18px #172c4517;
+    min-width: 0;
+}
+
+.pcb-cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 4px 7px 10px;
+    font: 10px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;
+    color: #8ca9d0;
+}
+
+.pcb-cabecera i {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: #21d3a2;
+    border-radius: 50%;
+    margin-right: 5px;
+}
+
+.pcb-escena {
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+    aspect-ratio: 578/326;
+    background: #182b2d;
+}
+
+.pcb-imagen {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.pcb-punto {
+    position: absolute;
+    transform: translate(-50%,-50%);
+    width: 37px;
+    height: 37px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    background: #f8fafc;
+    color: #1a2b42;
+    font-weight: 800;
+    font-size: 15px;
+    box-shadow: 0 2px 8px #0007;
+    cursor: pointer;
+    transition: transform .15s,background .15s;
+}
+
+.pcb-punto:hover, .pcb-punto.seleccionado {
+    background: #1764ff;
+    color: white;
+    transform: translate(-50%,-50%) scale(1.08);
+    border-color: #d9e8ff;
+}
+
+.pcb-punto.correcto {
+    background: #10a979;
+    color: white;
+}
+
+.pcb-lista {
+    display: grid;
+    grid-template-columns: repeat(5,minmax(0,1fr));
+    gap: 6px;
+    margin-top: 12px;
+}
+
+.pcb-tab {
+    min-width: 0;
+    border: 1px solid transparent;
+    background: #0d162b;
+    color: #c7d5ec;
+    border-radius: 7px;
+    padding: 10px 7px;
+    text-align: left;
+    font-size: 11px;
+    line-height: 1.35;
+    cursor: pointer;
+}
+
+.pcb-tab.activo {
+    border-color: #236cff;
+    background: #0b2048;
+    color: #fff;
+}
+
+.ficha-panel {
+    background: #fff;
+    border: 1px solid #e0e7f0;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 2px 5px #102a4a0b;
+}
+
+.ficha-etiqueta {
+    display: inline-block;
+    background: #eef4ff;
+    color: #245cc8;
+    border-radius: 4px;
+    padding: 5px 7px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .06em;
+}
+
+.ficha-panel h2 {
+    font-size: 21px;
+    line-height: 1.3;
+    color: #0b1a32;
+    margin: 10px 0 5px;
+}
+
+.ficha-serigrafia {
+    font: 11px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;
+    color: #75869a;
+    margin: 0 0 20px;
+}
+
+.ficha-bloque {
+    margin-top: 15px;
+}
+
+.ficha-bloque h3 {
+    font-size: 12px;
+    margin: 0 0 7px;
+    color: #204f9c;
+}
+
+.ficha-bloque p {
+    font-size: 12px;
+    line-height: 1.65;
+    margin: 0;
+    padding: 11px 12px;
+    background: #f7f9fc;
+    border: 1px solid #e6ecf4;
+    border-radius: 8px;
+    color: #52657d;
+}
+
+.ficha-bloque.prueba h3 {
+    color: #087b5a;
+}
+
+.ficha-bloque.prueba p {
+    background: #f5fff9;
+    border-color: #b8f2d5;
+}
+
+.ficha-bloque.falla h3 {
+    color: #b86b00;
+}
+
+.ficha-bloque.falla p {
+    background: #fffaf0;
+    border-color: #ffe1a5;
+}
+
+.taller-nota {
+    font-size: 12px;
+    line-height: 1.6;
+    color: #65768a;
+    margin: 16px 2px;
+}
+
+.taller-nota strong {
+    color: #334862;
+}
+
+.modo-reto {
+    margin-top: 17px;
+    padding-top: 16px;
+    border-top: 1px solid #e4eaf2;
+}
+
+.reto-instruccion {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #263d5b;
+}
+
+.reto-opciones {
+    display: grid;
+    gap: 7px;
+}
+
+.reto-opcion {
+    border: 1px solid #dce5f1;
+    background: #fff;
+    border-radius: 8px;
+    padding: 10px;
+    text-align: left;
+    color: #29405c;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.reto-opcion:hover {
+    border-color: #7da7fa;
+    background: #f6f9ff;
+}
+
+.reto-opcion.correcta {
+    border-color: #72d9ac;
+    background: #edfff5;
+    color: #08734f;
+}
+
+.reto-opcion.incorrecta {
+    border-color: #ffb3b3;
+    background: #fff5f5;
+    color: #a32e2e;
+}
+
+.reto-feedback {
+    min-height: 18px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #536780;
+}
+
+.reto-siguiente {
+    display: none;
+    border: 0;
+    border-radius: 8px;
+    background: #145fe5;
+    color: #fff;
+    padding: 10px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.reto-siguiente.visible {
+    display: inline-block;
+}
+
+@media (max-width:1000px) {
+    .taller-encabezado {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .taller-distribucion {
+        grid-template-columns: 1fr;
+    }
+
+    .ficha-panel {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 16px;
+    }
+
+    .ficha-etiqueta, .ficha-panel h2, .ficha-serigrafia, .modo-reto {
+        grid-column: 1/-1;
+    }
+
+    .ficha-panel h2 {
+        margin-bottom: 3px;
+    }
+
+    .ficha-bloque {
+        margin-top: 12px;
+    }
+}
+
+@media (max-width:600px) {
+    .taller-contenedor {
+        padding: 0 12px 24px;
+        margin: 16px auto;
+    }
+
+    .taller-modos {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .modo-boton {
+        text-align: left;
+    }
+
+    .pcb-panel {
+        padding: 8px;
+    }
+
+    .pcb-cabecera {
+        font-size: 9px;
+    }
+
+    .pcb-punto {
+        width: 29px;
+        height: 29px;
+        font-size: 12px;
+    }
+
+    .pcb-lista {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .pcb-tab:last-child {
+        grid-column: 1/-1;
+    }
+
+    .ficha-panel {
+        display: block;
+        padding: 15px;
+    }
+
+    .ficha-panel h2 {
+        font-size: 19px;
+    }
+
+    .ficha-bloque {
+        margin-top: 14px;
+    }
+}
+
+
+/* =========================================================
+   AJUSTES DE ESPACIADO Y LEGIBILIDAD
+   - Más aire entre bloques y dentro de cada tarjeta.
+   - Letras más grandes y con colores más oscuros (o más claros
+     sobre fondo oscuro) para que se lean bien.
+   ========================================================= */
+
+.taller-contenedor {
+    margin: 32px auto;
+    padding: 0 40px 48px;
+}
+
+/* ---------- Encabezado ---------- */
+.taller-contenedor .taller-encabezado {
+    gap: 32px;
+    padding: 36px 40px;
+}
+
+.taller-contenedor .taller-etiquetas {
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 13px;
+    color: #3d5775;
+}
+
+.taller-contenedor .taller-etiquetas span:first-child {
+    padding: 6px 12px;
+    color: #066646;
+}
+
+.taller-contenedor .taller-encabezado h1 {
+    margin: 16px 0 12px;
+    font-size: clamp(24px, 2.2vw, 32px);
+    line-height: 1.3;
+    color: #081731;
+}
+
+.taller-contenedor .taller-encabezado p {
+    max-width: 70ch;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #40546c;
+}
+
+.taller-contenedor .taller-modos {
+    gap: 8px;
+    padding: 7px;
+}
+
+.taller-contenedor .modo-boton {
+    padding: 12px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #25384f;
+}
+
+.taller-contenedor .modo-boton.activo {
+    color: #0f4bb0;
+}
+
+/* ---------- Distribución general ---------- */
+.taller-contenedor .taller-distribucion {
+    gap: 32px;
+    margin-top: 32px;
+}
+
+/* ---------- Panel de la placa ---------- */
+.taller-contenedor .pcb-panel {
+    padding: 20px;
+}
+
+.taller-contenedor .pcb-cabecera {
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+    padding: 14px 20px;
+    font-size: 12px;
+    color: #c3d5ef;
+}
+
+.taller-contenedor .pcb-cabecera i {
+    margin-right: 8px;
+}
+
+.taller-contenedor .pcb-punto {
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
+}
+
+.taller-contenedor .pcb-lista {
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.taller-contenedor .pcb-tab {
+    padding: 14px 12px;
+    border-radius: 9px;
+    font-size: 13px;
+    line-height: 1.4;
+    color: #e3ecfa;
+}
+
+/* ---------- Ficha técnica ---------- */
+.taller-contenedor .ficha-panel {
+    padding: 28px;
+}
+
+.taller-contenedor .ficha-etiqueta {
+    padding: 6px 9px;
+    font-size: 11px;
+    color: #1b4cb0;
+}
+
+.taller-contenedor .ficha-panel h2 {
+    margin: 16px 0 8px;
+    font-size: 23px;
+    line-height: 1.3;
+    color: #081731;
+}
+
+.taller-contenedor .ficha-serigrafia {
+    margin: 0 0 28px;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: #4a5c72;
+}
+
+.taller-contenedor .ficha-bloque {
+    margin-top: 22px;
+}
+
+.taller-contenedor .ficha-bloque h3 {
+    margin: 0 0 10px;
+    font-size: 14px;
+    color: #173f86;
+}
+
+.taller-contenedor .ficha-bloque p {
+    padding: 14px 16px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #30435b;
+}
+
+.taller-contenedor .ficha-bloque.prueba h3 {
+    color: #066646;
+}
+
+.taller-contenedor .ficha-bloque.falla h3 {
+    color: #8c4d00;
+}
+
+/* ---------- Modo reto ---------- */
+.taller-contenedor .modo-reto {
+    margin-top: 28px;
+    padding-top: 24px;
+}
+
+.taller-contenedor .reto-instruccion {
+    margin: 0 0 16px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #1d3250;
+}
+
+.taller-contenedor .reto-opciones {
+    gap: 10px;
+}
+
+.taller-contenedor .reto-opcion {
+    padding: 14px 16px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #1f354d;
+}
+
+.taller-contenedor .reto-opcion.correcta {
+    color: #065f41;
+}
+
+.taller-contenedor .reto-opcion.incorrecta {
+    color: #8c2020;
+}
+
+.taller-contenedor .reto-feedback {
+    min-height: 22px;
+    margin: 14px 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #30445c;
+}
+
+.taller-contenedor .reto-siguiente {
+    padding: 12px 18px;
+    font-size: 14px;
+}
+
+/* ---------- Nota de seguridad ---------- */
+.taller-contenedor .taller-nota {
+    margin: 28px 2px 0;
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: #43566e;
+}
+
+.taller-contenedor .taller-nota strong {
+    color: #22364f;
+}
+
+/* ---------- Pantallas medianas ---------- */
+@media (max-width: 1000px) {
+    .taller-contenedor {
+        padding: 0 28px 40px;
+    }
+
+    .taller-contenedor .taller-distribucion {
+        gap: 24px;
+    }
+
+    .taller-contenedor .ficha-panel {
+        gap: 0 24px;
+    }
+}
+
+/* ---------- Celulares ---------- */
+@media (max-width: 600px) {
+    .taller-contenedor {
+        margin: 20px auto;
+        padding: 0 16px 32px;
+    }
+
+    .taller-contenedor .taller-encabezado {
+        padding: 24px 20px;
+    }
+
+    .taller-contenedor .pcb-cabecera {
+        padding: 12px 14px;
+    }
+
+    .taller-contenedor .taller-encabezado p {
+        font-size: 15px;
+    }
+
+    .taller-contenedor .pcb-panel {
+        padding: 12px;
+    }
+
+    .taller-contenedor .pcb-cabecera {
+        font-size: 11px;
+    }
+
+    .taller-contenedor .pcb-punto {
+        width: 32px;
+        height: 32px;
+        font-size: 13px;
+    }
+
+    .taller-contenedor .pcb-lista {
+        gap: 8px;
+    }
+
+    .taller-contenedor .pcb-tab {
+        font-size: 12.5px;
+    }
+
+    .taller-contenedor .ficha-panel {
+        padding: 20px;
+    }
+
+    .taller-contenedor .ficha-panel h2 {
+        font-size: 20px;
+    }
+}
+
+
+/* =========================================================
+   CORRECCIÓN: el encabezado y la cabecera de la placa tienen
+   fondo azul del tema, así que necesitan relleno propio y
+   letras claras para leerse.
+   ========================================================= */
+
+body main.taller-contenedor .taller-encabezado {
+    padding: 36px 40px;
+}
+
+body main.taller-contenedor .taller-encabezado .taller-etiquetas {
+    margin-bottom: 4px;
+}
+
+body main.taller-contenedor .taller-encabezado .taller-etiquetas span:not(:first-child) {
+    color: #dbe8ff !important;
+    font-weight: 600;
+}
+
+body main.taller-contenedor .taller-encabezado h1 {
+    margin: 18px 0 14px;
+    color: #ffffff !important;
+}
+
+body main.taller-contenedor .taller-encabezado p {
+    color: #e8f0ff !important;
+}
+
+body main.taller-contenedor .pcb-panel .pcb-cabecera {
+    margin-bottom: 18px;
+    padding: 14px 20px;
+    color: #eaf2ff !important;
+}
+
+body main.taller-contenedor .pcb-panel .pcb-cabecera span {
+    color: inherit;
+}
+
+@media (max-width: 600px) {
+    body main.taller-contenedor .taller-encabezado {
+        padding: 24px 20px;
+    }
+
+    body main.taller-contenedor .pcb-panel .pcb-cabecera {
+        padding: 12px 14px;
+    }
+}

@@ -1,0 +1,96 @@
+/* Juegos dentro de una pregunta (actividad.php). Usa las variables de color de la página si existen. */
+.juego-pregunta { display: grid; gap: 12px; width: 100%; }
+.juego-instruccion { margin: 0; font-weight: 600; }
+.juego-puntos { margin: 0; font-size: .9rem; color: #5b6778; }
+.juego-mensaje { margin: 0; min-height: 1.4em; color: #20518d; }
+.juego-pregunta button { font: inherit; cursor: pointer; }
+.juego-pregunta button:disabled { cursor: default; }
+
+/* Relacionar: dos columnas con líneas de colores */
+.juego-relacionar-doble { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(48px, 16vw, 140px); row-gap: 0; }
+.juego-relacionar-col { display: grid; gap: 10px; align-content: start; position: relative; z-index: 1; }
+.juego-relacionar-lineas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; overflow: visible; }
+.juego-relacionar-item { --color-par: #b8c6da; min-height: 48px; padding: 10px 12px; text-align: center; line-height: 1.3; word-break: break-word;
+    border: 2px solid #b8c6da; border-radius: 10px; background: #fff; color: inherit; }
+.juego-relacionar-item.unido { border-color: var(--color-par); background: color-mix(in srgb, var(--color-par) 12%, #fff); font-weight: 600; }
+.juego-relacionar-item.activo { border-color: #14213d; box-shadow: 0 0 0 3px rgba(20, 33, 61, .25); }
+.juego-relacionar-item:focus-visible { outline: 3px solid var(--juego-acento, #205cc4); outline-offset: 2px; }
+
+/* Memorama: filas y columnas ordenadas (el número de columnas lo fija el JS) */
+.juego-memorama { --columnas: 4; display: grid; grid-template-columns: repeat(var(--columnas), minmax(0, 1fr)); gap: 10px; width: 100%; max-width: 560px; margin: 0 auto; }
+.juego-memorama[data-pocas] { --columnas: 3; }
+.juego-carta { position: relative; width: 100%; min-height: 96px; padding: 6px; border: 2px solid var(--juego-acento, #205cc4); border-radius: 10px;
+    background: var(--juego-acento, #205cc4); color: #fff; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.juego-carta-dorso { font-size: 1.8rem; font-weight: 700; }
+.juego-carta-frente { display: none; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+.juego-carta-frente img { max-width: 100%; max-height: 70px; object-fit: contain; border-radius: 6px; }
+.juego-carta-texto { font-size: .9rem; line-height: 1.25; word-break: break-word; }
+.juego-carta.volteada, .juego-carta.encontrada { background: #fff; color: #14213d; }
+.juego-carta.volteada .juego-carta-dorso, .juego-carta.encontrada .juego-carta-dorso { display: none; }
+.juego-carta.volteada .juego-carta-frente, .juego-carta.encontrada .juego-carta-frente { display: flex; }
+.juego-carta.encontrada { border-color: #23945a; background: #edf9f1; }
+
+/* Ahorcado: teclado en cuadrícula (9 letras por fila) */
+.juego-pista { margin: 0; }
+.juego-palabra { font-family: ui-monospace, Consolas, monospace; font-size: 1.8rem; letter-spacing: .15em; font-weight: 700; word-break: break-all; text-align: center; }
+.juego-errores { margin: 0; color: #9b2525; }
+.juego-teclado { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 6px; width: 100%; max-width: 440px; margin: 0 auto; }
+.juego-tecla { width: 100%; padding: 10px 0; border: 1px solid #b8c6da; border-radius: 8px; background: #fff; color: #14213d; font-weight: 700; }
+.juego-tecla.acierto { background: #edf9f1; border-color: #23945a; color: #176438; }
+.juego-tecla.error { background: #fff1f1; border-color: #d34b4b; color: #9b2525; }
+
+/* Sopa de letras */
+.juego-sopa-terminos { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.juego-sopa-termino { --color-termino: #eef1f5; padding: 6px 12px; border-radius: 999px; background: #eef1f5; font-size: .95rem; }
+.juego-sopa-termino.encontrado { background: var(--color-termino); text-decoration: line-through; font-weight: 600; }
+.juego-sopa { --columnas: 10; display: grid; grid-template-columns: repeat(var(--columnas), minmax(0, 1fr)); gap: 3px; width: 100%; max-width: 520px; margin: 0 auto; }
+.juego-sopa-celda { aspect-ratio: 1; padding: 0; border: 1px solid #d5deea; border-radius: 6px; background: #fff; color: #14213d; font-weight: 700; text-transform: uppercase; }
+.juego-sopa-celda.inicio { background: #bfdbfe; border-color: var(--juego-acento, #205cc4); }
+.juego-sopa-celda.encontrada { color: #14213d; }
+.juego-sopa-celda.error { background: #fecaca; border-color: #d34b4b; }
+.juego-sopa-deshacer { width: auto; padding: 8px 14px; border: 0; border-radius: 8px; background: #eef1f5; color: #27364b; font-weight: 600; }
+.juego-sopa-deshacer:disabled { opacity: .5; }
+
+/* Centrado de todos los juegos.
+   .opciones-contenedor (actividades.css) es una cuadrícula de 2 columnas: el juego debe ocupar el ancho completo. */
+.opciones-contenedor:not(.opciones-imagenes):has(> .juego-pregunta) { display: block; }
+.juego-pregunta { grid-column: 1 / -1; justify-items: center; text-align: center; max-width: 720px; margin: 0 auto; }
+.juego-area { display: grid; justify-items: center; gap: 12px; width: 100%; }
+.juego-relacionar-doble { width: 100%; max-width: 640px; margin: 0 auto; }
+
+
+/* Anagramas */
+.juego-anagrama-bloque { display: grid; justify-items: center; gap: 10px; width: 100%; padding: 14px; border: 1px solid #d5deea; border-radius: 12px; background: #fff; }
+.juego-anagrama-bloque + .juego-anagrama-bloque { margin-top: 4px; }
+.juego-fichas { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.juego-ficha { width: 44px; height: 44px; padding: 0; border: 2px solid var(--juego-acento, #205cc4); border-radius: 8px; background: #fff; color: #14213d;
+    font-size: 1.15rem; font-weight: 700; text-transform: uppercase; }
+.juego-ficha:disabled { opacity: .35; }
+.juego-ficha-hueco { border-style: dashed; background: #f8fafc; }
+.juego-ficha-hueco:not(:disabled) { border-style: solid; background: #edf4ff; opacity: 1; }
+
+/* Crucigrama */
+.juego-cruci-envoltura { max-width: 100%; overflow-x: auto; padding: 4px; }
+.juego-cruci { --columnas: 10; --celda: 38px; display: grid; grid-template-columns: repeat(var(--columnas), var(--celda)); grid-auto-rows: var(--celda); gap: 2px; width: max-content; margin: 0 auto; }
+.juego-cruci-vacia { background: transparent; }
+.juego-cruci-celda { position: relative; width: var(--celda); height: var(--celda); }
+.juego-cruci-numero { position: absolute; top: 1px; left: 3px; z-index: 1; font-size: .62rem; font-weight: 700; line-height: 1; color: #20518d; pointer-events: none; }
+.juego-cruci-input { box-sizing: border-box; width: 100%; height: 100%; margin: 0; padding: 8px 0 0; border: 1px solid #14213d; border-radius: 4px;
+    background: #fff; color: #14213d; font: inherit; font-size: 1.1rem; font-weight: 700; text-align: center; text-transform: uppercase; }
+.juego-cruci-input:focus { outline: 3px solid var(--juego-acento, #205cc4); outline-offset: 0; background: #edf4ff; }
+.juego-cruci-listas { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; width: 100%; text-align: left; }
+.juego-cruci-pistas h4 { margin: 0 0 6px; font-size: 1rem; }
+.juego-cruci-pistas ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.juego-cruci-pista { width: 100%; padding: 6px 10px; border: 0; border-radius: 8px; background: #eef1f5; color: #27364b; font-weight: 500; text-align: left; }
+.juego-cruci-pista:hover { background: #dfe7f3; }
+
+@media (max-width: 560px) {
+    .juego-teclado { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+    .juego-relacionar-doble { column-gap: 40px; }
+    .juego-relacionar-item { font-size: .9rem; padding: 8px; }
+    .juego-sopa { gap: 2px; }
+    .juego-cruci { --celda: 32px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .juego-carta { transition: background .15s, border-color .15s; }
+}

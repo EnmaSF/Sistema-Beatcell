@@ -1,0 +1,325 @@
+/*
+ * BeatCell · Identidad visual compartida para las vistas del estudiante.
+ * Se carga desde _navegacion.php únicamente en las páginas incluidas allí.
+ * No modifica Mi progreso, Mis notas ni Historial.
+ */
+
+:root {
+    --bc-azul-profundo: #061e50;
+    --bc-azul: #0866e8;
+    --bc-azul-claro: #1685ed;
+    --bc-tinta: #10254d;
+    --bc-borde: #dce7f7;
+    --bc-sombra: 0 10px 28px rgb(0 29 75 / 10%);
+}
+
+html.beatcell-vistas-secundarias body {
+    min-height: 100vh;
+    background: #061e50 url("../img/fondo-circuitos-beatcell.webp") center / cover fixed no-repeat;
+    color: var(--bc-tinta);
+    font-family: Arial, sans-serif;
+}
+
+html.beatcell-vistas-secundarias body::before {
+    position: fixed;
+    z-index: -1;
+    inset: 0;
+    background:
+        radial-gradient(circle at 85% 12%, rgb(45 164 255 / 18%), transparent 30%),
+        linear-gradient(135deg, rgb(3 22 62 / 34%), rgb(4 49 111 / 20%));
+    content: "";
+    pointer-events: none;
+}
+
+/* Panel principal: misma superficie clara que Inicio. */
+html.beatcell-vistas-secundarias .contenedor-cursos,
+html.beatcell-vistas-secundarias .contenedor-rutas,
+html.beatcell-vistas-secundarias .contenedor-actividades,
+html.beatcell-vistas-secundarias main:has(.tarjeta-pregunta),
+html.beatcell-vistas-secundarias .juego-pagina,
+html.beatcell-vistas-secundarias .taller-contenedor,
+html.beatcell-vistas-secundarias .talleres-contenedor,
+html.beatcell-vistas-secundarias main:has(.asistente-contenedor) {
+    width: min(1280px, calc(100% - 40px));
+    max-width: 1280px;
+    min-height: calc(100vh - 100px);
+    margin: 0 auto;
+    padding: 30px clamp(18px, 3vw, 34px) 42px;
+    border: 1px solid rgb(255 255 255 / 72%);
+    border-top: 0;
+    border-radius: 0 0 18px 18px;
+    background: linear-gradient(145deg, #f9fbff 0%, #edf4fd 100%);
+    box-shadow: 0 12px 40px rgb(0 15 48 / 28%);
+}
+
+/* Encabezados con el azul degradado de la portada de Inicio. */
+html.beatcell-vistas-secundarias .encabezado-cursos,
+html.beatcell-vistas-secundarias .encabezado-rutas,
+html.beatcell-vistas-secundarias .encabezado-actividades {
+    position: relative;
+    overflow: hidden;
+    margin: 0 0 22px;
+    padding: 25px 28px;
+    border: 0;
+    border-radius: 16px;
+    background: linear-gradient(105deg, #06418f 0%, #075ac8 58%, #1685ed 100%);
+    box-shadow: 0 10px 24px rgb(6 76 170 / 18%);
+    color: #fff;
+}
+
+html.beatcell-vistas-secundarias .encabezado-cursos::after,
+html.beatcell-vistas-secundarias .encabezado-rutas::after,
+html.beatcell-vistas-secundarias .encabezado-actividades::after {
+    position: absolute;
+    top: -65%;
+    right: -18%;
+    width: 48%;
+    height: 230%;
+    border: 1px solid rgb(143 228 255 / 30%);
+    border-radius: 50%;
+    background: linear-gradient(120deg, transparent 35%, rgb(75 198 255 / 12%) 48%, transparent 60%);
+    content: "";
+    pointer-events: none;
+    animation: bc-brillo-encabezado 8s ease-in-out infinite;
+}
+
+html.beatcell-vistas-secundarias .encabezado-cursos h1,
+html.beatcell-vistas-secundarias .encabezado-rutas h1,
+html.beatcell-vistas-secundarias .encabezado-actividades h1,
+html.beatcell-vistas-secundarias .encabezado-texto > h1 {
+    color: #fff;
+    font-size: clamp(1.7rem, 3vw, 2.35rem);
+    line-height: 1.15;
+    letter-spacing: -.025em;
+}
+
+html.beatcell-vistas-secundarias .encabezado-cursos p,
+html.beatcell-vistas-secundarias .encabezado-rutas p,
+html.beatcell-vistas-secundarias .encabezado-actividades p,
+html.beatcell-vistas-secundarias .encabezado-texto > p {
+    color: #eaf4ff;
+}
+
+html.beatcell-vistas-secundarias .encabezado-cursos .marca,
+html.beatcell-vistas-secundarias .encabezado-rutas .sobrelinea,
+html.beatcell-vistas-secundarias .encabezado-actividades .sobrelinea,
+html.beatcell-vistas-secundarias .encabezado-texto > .marca {
+    color: #bfe8ff;
+    letter-spacing: .1em;
+}
+
+/* Cursos en tarjetas: tres columnas en escritorio. */
+html.beatcell-vistas-secundarias .lista-cursos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 18px;
+}
+
+html.beatcell-vistas-secundarias .lista-cursos > * {
+    min-width: 0;
+}
+
+/* Las demás listas conservan su lectura vertical. */
+html.beatcell-vistas-secundarias .lista-rutas,
+html.beatcell-vistas-secundarias .lista-actividades,
+html.beatcell-vistas-secundarias .lista-modulos,
+html.beatcell-vistas-secundarias .lista-temas,
+html.beatcell-vistas-secundarias .lista-actividades-curso {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+}
+
+/* Tarjetas claras con borde azul suave y elevación al pasar el cursor. */
+html.beatcell-vistas-secundarias .tarjeta-curso,
+html.beatcell-vistas-secundarias .tarjeta-ruta,
+html.beatcell-vistas-secundarias .ruta-curso,
+html.beatcell-vistas-secundarias .modulo,
+html.beatcell-vistas-secundarias .tema,
+html.beatcell-vistas-secundarias .actividad-curso,
+html.beatcell-vistas-secundarias .tarjeta-actividad,
+html.beatcell-vistas-secundarias .filtros-actividades,
+html.beatcell-vistas-secundarias .buscador-curso,
+html.beatcell-vistas-secundarias .tarjeta-pregunta,
+html.beatcell-vistas-secundarias .tarjeta-resultado {
+    border: 1px solid var(--bc-borde);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 5px 16px rgb(23 62 116 / 7%);
+    transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+
+html.beatcell-vistas-secundarias .tarjeta-curso,
+html.beatcell-vistas-secundarias .tarjeta-ruta,
+html.beatcell-vistas-secundarias .ruta-curso,
+html.beatcell-vistas-secundarias .tarjeta-actividad {
+    position: relative;
+    overflow: hidden;
+}
+
+html.beatcell-vistas-secundarias .tarjeta-curso::before,
+html.beatcell-vistas-secundarias .tarjeta-ruta::before,
+html.beatcell-vistas-secundarias .ruta-curso::before,
+html.beatcell-vistas-secundarias .tarjeta-actividad::before {
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 65%;
+    height: 100%;
+    background: linear-gradient(105deg, transparent, rgb(91 180 255 / 10%), transparent);
+    content: "";
+    pointer-events: none;
+    transition: left .65s ease;
+}
+
+html.beatcell-vistas-secundarias .tarjeta-curso:hover,
+html.beatcell-vistas-secundarias .tarjeta-ruta:hover,
+html.beatcell-vistas-secundarias .ruta-curso:hover,
+html.beatcell-vistas-secundarias .modulo:hover,
+html.beatcell-vistas-secundarias .tema:hover,
+html.beatcell-vistas-secundarias .actividad-curso:hover,
+html.beatcell-vistas-secundarias .tarjeta-actividad:hover {
+    transform: translateY(-3px);
+    border-color: #a9cdf8;
+    box-shadow: 0 13px 28px rgb(8 75 160 / 13%);
+}
+
+html.beatcell-vistas-secundarias .tarjeta-curso:hover::before,
+html.beatcell-vistas-secundarias .tarjeta-ruta:hover::before,
+html.beatcell-vistas-secundarias .ruta-curso:hover::before,
+html.beatcell-vistas-secundarias .tarjeta-actividad:hover::before {
+    left: 140%;
+}
+
+html.beatcell-vistas-secundarias .modulo,
+html.beatcell-vistas-secundarias .tema {
+    overflow: hidden;
+}
+
+html.beatcell-vistas-secundarias .modulo > summary,
+html.beatcell-vistas-secundarias .tema > summary {
+    background: linear-gradient(100deg, #fff 0%, #f4f8ff 100%);
+}
+
+html.beatcell-vistas-secundarias .modulo > summary:hover,
+html.beatcell-vistas-secundarias .tema > summary:hover {
+    background: linear-gradient(100deg, #eef5ff 0%, #e5f1ff 100%);
+}
+
+html.beatcell-vistas-secundarias .boton,
+html.beatcell-vistas-secundarias .accion-ruta,
+html.beatcell-vistas-secundarias .btn-resolver {
+    border-radius: 999px;
+    background: linear-gradient(105deg, #075ac8, #1685ed);
+    box-shadow: 0 5px 14px rgb(0 75 170 / 18%);
+    transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+}
+
+html.beatcell-vistas-secundarias .boton:hover,
+html.beatcell-vistas-secundarias .accion-ruta:hover,
+html.beatcell-vistas-secundarias .btn-resolver:hover {
+    filter: brightness(1.06);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgb(0 43 104 / 24%);
+}
+
+html.beatcell-vistas-secundarias a:focus-visible,
+html.beatcell-vistas-secundarias button:focus-visible,
+html.beatcell-vistas-secundarias summary:focus-visible {
+    outline: 3px solid rgb(22 133 237 / 35%);
+    outline-offset: 3px;
+}
+
+@keyframes bc-brillo-encabezado {
+    0%, 100% { transform: translateX(-8%) rotate(0deg); opacity: .55; }
+    50% { transform: translateX(18%) rotate(8deg); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html.beatcell-vistas-secundarias *,
+    html.beatcell-vistas-secundarias *::before,
+    html.beatcell-vistas-secundarias *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+/* En pantallas medianas, dos cursos por fila. */
+@media (max-width: 980px) {
+    html.beatcell-vistas-secundarias .lista-cursos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+}
+
+/* En celulares, una sola tarjeta por fila para evitar estrechez. */
+@media (max-width: 560px) {
+    html.beatcell-vistas-secundarias .lista-cursos {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+}
+
+@media (max-width: 760px) {
+    html.beatcell-vistas-secundarias .contenedor-cursos,
+    html.beatcell-vistas-secundarias .contenedor-rutas,
+    html.beatcell-vistas-secundarias .contenedor-actividades,
+    html.beatcell-vistas-secundarias main:has(.tarjeta-pregunta),
+    html.beatcell-vistas-secundarias .juego-pagina,
+    html.beatcell-vistas-secundarias .taller-contenedor,
+    html.beatcell-vistas-secundarias .talleres-contenedor,
+    html.beatcell-vistas-secundarias main:has(.asistente-contenedor) {
+        width: calc(100% - 20px);
+        min-height: calc(100vh - 76px);
+        padding: 18px 12px 28px;
+        border-radius: 0 0 14px 14px;
+    }
+
+    html.beatcell-vistas-secundarias .encabezado-cursos,
+    html.beatcell-vistas-secundarias .encabezado-rutas,
+    html.beatcell-vistas-secundarias .encabezado-actividades {
+        padding: 21px 18px;
+        border-radius: 13px;
+    }
+
+    html.beatcell-vistas-secundarias .encabezado-con-portada {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    html.beatcell-vistas-secundarias .contenedor-cursos,
+    html.beatcell-vistas-secundarias .contenedor-rutas,
+    html.beatcell-vistas-secundarias .contenedor-actividades {
+        width: calc(100% - 12px);
+        padding: 12px 9px 22px;
+    }
+}
+
+
+/* Encabezados de juegos y talleres, conservando sus controles y contenido. */
+html.beatcell-vistas-secundarias .juego-encabezado,
+html.beatcell-vistas-secundarias .taller-encabezado,
+html.beatcell-vistas-secundarias .talleres-encabezado {
+    border-radius: 16px;
+    background: linear-gradient(105deg, #06418f 0%, #075ac8 58%, #1685ed 100%);
+    box-shadow: 0 10px 24px rgb(6 76 170 / 18%);
+    color: #fff;
+}
+
+html.beatcell-vistas-secundarias .juego-encabezado h1,
+html.beatcell-vistas-secundarias .taller-encabezado h1,
+html.beatcell-vistas-secundarias .talleres-encabezado h1 {
+    color: #fff;
+}
+
+html.beatcell-vistas-secundarias .juego-tarjeta,
+html.beatcell-vistas-secundarias .taller-distribucion,
+html.beatcell-vistas-secundarias .talleres-contenedor .modalidad-juego {
+    border-color: var(--bc-borde);
+    border-radius: 14px;
+    box-shadow: var(--bc-sombra);
+}

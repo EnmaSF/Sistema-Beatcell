@@ -1,0 +1,491 @@
+/*
+ * Base de la vista de logros (pages/estudiante/logros.php).
+ * Usa la misma tipografía, fondo y colores de texto que historial y cursos,
+ * para que todas las vistas del estudiante se vean iguales.
+ */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    background: #f1f4f8;
+    color: #172334;
+    font-family: "Segoe UI", Arial, sans-serif;
+    line-height: 1.5;
+}
+
+/*
+ * Interfaz de logros con diseño de lista tipo Steam (filas con icono cuadrado, barra de progreso
+ * y logros bloqueados en gris), usando los colores y tarjetas del resto de las vistas del estudiante.
+ * Todo está limitado a clases "ls-" y a body.pagina-logros, así que no afecta a otras páginas.
+ */
+.pagina-logros {
+    --ls-azul: #205cc4;
+    --ls-azul-oscuro: #174b9f;
+    --ls-azul-claro: #3979df;
+    --ls-azul-fondo: #eaf1ff;
+    --ls-texto: #20263a;
+    --ls-suave: #687086;
+    --ls-borde: #e0e5ef;
+    --ls-sombra: 0 4px 14px rgb(25 38 56 / 4%);
+    --ls-verde: #24683b;
+    --ls-verde-fondo: #edf8f0;
+    --ls-verde-borde: #b8dfc4;
+}
+
+.ls-pagina {
+    width: min(960px, calc(100% - 40px));
+    margin: 0 auto;
+    padding: 24px 0 48px;
+    color: var(--ls-texto);
+}
+
+/* ---- Cabecera ---- */
+.ls-cabecera {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 16px;
+    padding: 22px 26px;
+    border-radius: 14px;
+    background: linear-gradient(125deg, #174b9f, #3979df);
+    box-shadow: 0 12px 28px rgb(32 92 196 / 16%);
+    color: #fff;
+}
+
+.ls-capsula {
+    display: grid;
+    place-items: center;
+    flex: 0 0 84px;
+    height: 84px;
+    border: 1px solid rgb(255 255 255 / 35%);
+    border-radius: 12px;
+    background: rgb(255 255 255 / 16%);
+    font-size: 2.7rem;
+}
+
+.ls-titulos {
+    min-width: 0;
+}
+
+.ls-etiqueta {
+    margin: 0 0 6px;
+    color: #dceaff;
+    font-size: .82rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+
+.ls-titulos h1 {
+    margin: 0 0 6px;
+    color: #fff;
+    font-size: clamp(1.6rem, 4vw, 2rem);
+    line-height: 1.2;
+}
+
+.ls-subtitulo {
+    margin: 0;
+    color: #edf4ff;
+}
+
+/* ---- Resumen y barra de progreso ---- */
+.ls-resumen {
+    margin-bottom: 16px;
+    padding: 18px 20px;
+    border: 1px solid var(--ls-borde);
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: var(--ls-sombra);
+}
+
+.ls-resumen-linea {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px 16px;
+    margin-bottom: 10px;
+}
+
+.ls-resumen-linea h2 {
+    margin: 0;
+    color: var(--ls-texto);
+    font-size: 1.05rem;
+}
+
+.ls-resumen-cifras {
+    margin: 0;
+    color: var(--ls-suave);
+}
+
+.ls-resumen-cifras strong {
+    color: var(--ls-azul-oscuro);
+    font-weight: 700;
+}
+
+.ls-barra {
+    height: 12px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #e3eaf6;
+}
+
+.ls-barra > span {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(120deg, var(--ls-azul), var(--ls-azul-claro));
+}
+
+.ls-completo,
+.ls-pista {
+    margin: 14px 0 0;
+    font-size: .92rem;
+}
+
+.ls-completo {
+    padding: 9px 12px;
+    border: 1px solid var(--ls-verde-borde);
+    border-radius: 8px;
+    background: var(--ls-verde-fondo);
+    color: var(--ls-verde);
+    font-weight: 700;
+}
+
+.ls-pista {
+    color: var(--ls-suave);
+}
+
+.ls-pista a {
+    color: var(--ls-azul);
+    font-weight: 600;
+}
+
+/* ---- Filtros ---- */
+.ls-filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.ls-filtros[hidden] {
+    display: none;
+}
+
+.ls-filtros button {
+    padding: 8px 14px;
+    border: 1px solid #d4deeb;
+    border-radius: 8px;
+    background: #fff;
+    color: #34455c;
+    font: inherit;
+    font-size: .88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .18s ease, border-color .18s ease, color .18s ease;
+}
+
+.ls-filtros button:hover {
+    border-color: #b8c9e4;
+    background: var(--ls-azul-fondo);
+    color: var(--ls-azul-oscuro);
+}
+
+.ls-filtros button.activo {
+    border-color: transparent;
+    background: linear-gradient(120deg, var(--ls-azul), var(--ls-azul-claro));
+    color: #fff;
+}
+
+.ls-filtros button:focus-visible,
+.ls-boton:focus-visible,
+.ls-pista a:focus-visible {
+    outline: 3px solid #2c65c8;
+    outline-offset: 2px;
+}
+
+/* ---- Lista de logros ---- */
+.ls-lista {
+    display: grid;
+    gap: 10px;
+}
+
+.ls-logro {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 18px 14px 14px;
+    border: 1px solid var(--ls-borde);
+    border-radius: 12px;
+    box-shadow: var(--ls-sombra);
+    transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+
+.ls-logro[hidden],
+.ls-sin-resultados[hidden] {
+    display: none;
+}
+
+.ls-logro--desbloqueado {
+    background: linear-gradient(90deg, var(--ls-azul-fondo) 0%, #fff 55%);
+}
+
+.ls-logro--desbloqueado:hover {
+    transform: translateY(-1px);
+    border-color: #c6d8f7;
+    box-shadow: 0 10px 22px rgb(30 52 82 / 8%);
+}
+
+.ls-logro--bloqueado {
+    background: #f7f9fc;
+}
+
+.ls-logro--bloqueado:hover {
+    border-color: #d4deeb;
+}
+
+.ls-icono {
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: 0 0 64px;
+    width: 64px;
+    height: 64px;
+    border-radius: 12px;
+    background: linear-gradient(145deg, var(--ls-azul-claro), var(--ls-azul-oscuro));
+    box-shadow: 0 6px 14px rgb(32 92 196 / 22%);
+    font-size: 2rem;
+    line-height: 1;
+}
+
+/* Bloqueado: icono en escala de grises, como los logros pendientes de Steam */
+.ls-logro--bloqueado .ls-icono {
+    background: #e3e8f0;
+    box-shadow: none;
+    filter: grayscale(1);
+}
+
+.ls-logro--bloqueado .ls-icono-simbolo {
+    opacity: .55;
+}
+
+.ls-candado {
+    position: absolute;
+    right: -6px;
+    bottom: -6px;
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border: 1px solid #d4deeb;
+    border-radius: 50%;
+    background: #fff;
+    font-size: .7rem;
+}
+
+.ls-detalle {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.ls-detalle h2 {
+    margin: 0 0 4px;
+    color: var(--ls-texto);
+    font-size: 1.05rem;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.ls-logro--bloqueado .ls-detalle h2 {
+    color: #5b667a;
+}
+
+.ls-descripcion,
+.ls-requisito {
+    margin: 0;
+    color: #596176;
+    font-size: .92rem;
+}
+
+.ls-requisito {
+    margin-top: 4px;
+    color: #737b8d;
+    font-size: .82rem;
+}
+
+.ls-lateral {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    min-width: 190px;
+    text-align: right;
+}
+
+.ls-estado {
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: #eef1f6;
+    color: var(--ls-suave);
+    font-size: .74rem;
+    font-weight: 700;
+    letter-spacing: .03em;
+    text-transform: uppercase;
+}
+
+.ls-estado--ok {
+    background: var(--ls-verde-fondo);
+    color: var(--ls-verde);
+}
+
+.ls-fecha {
+    color: #45566d;
+    font-size: .84rem;
+}
+
+.ls-global {
+    width: 100%;
+    margin-top: 8px;
+    color: var(--ls-suave);
+    font-size: .76rem;
+}
+
+.ls-global-barra {
+    height: 5px;
+    margin-top: 5px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #e3eaf6;
+}
+
+.ls-global-barra > span {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: var(--ls-azul-claro);
+}
+
+.ls-sin-resultados {
+    margin: 4px 0 0;
+    padding: 20px;
+    border: 1px solid var(--ls-borde);
+    border-radius: 12px;
+    background: #fff;
+    color: var(--ls-suave);
+    text-align: center;
+}
+
+/* ---- Estados vacío y de error ---- */
+.ls-vacio {
+    padding: 28px 24px;
+    border: 1px solid var(--ls-borde);
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: var(--ls-sombra);
+    text-align: center;
+}
+
+.ls-icono--vacio {
+    margin: 0 auto 14px;
+    background: #e3e8f0;
+    box-shadow: none;
+    filter: grayscale(1);
+}
+
+.ls-vacio h2 {
+    margin: 0 0 8px;
+    color: var(--ls-texto);
+    font-size: 1.15rem;
+}
+
+.ls-vacio p {
+    margin: 0 0 16px;
+    color: var(--ls-suave);
+}
+
+.ls-boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 16px;
+    border-radius: 8px;
+    background: linear-gradient(120deg, var(--ls-azul), var(--ls-azul-claro));
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background .18s ease, transform .18s ease;
+}
+
+.ls-boton:hover {
+    background: var(--ls-azul-oscuro);
+    transform: translateY(-1px);
+}
+
+.ls-aviso-error {
+    padding: 12px 14px;
+    border: 1px solid #f2caca;
+    border-radius: 8px;
+    background: #fff0f0;
+    color: #9b1c1c;
+}
+
+/* ---- Pantallas pequeñas ---- */
+@media (max-width: 680px) {
+    .ls-pagina {
+        width: calc(100% - 24px);
+        padding: 16px 0 32px;
+    }
+
+    .ls-cabecera {
+        gap: 14px;
+        padding: 18px 16px;
+    }
+
+    .ls-capsula {
+        flex-basis: 64px;
+        height: 64px;
+        font-size: 2rem;
+    }
+
+    .ls-logro {
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 14px;
+    }
+
+    .ls-lateral {
+        flex: 1 0 100%;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 4px 12px;
+        min-width: 0;
+        padding-top: 10px;
+        border-top: 1px solid #edf1f7;
+        text-align: left;
+    }
+
+    .ls-global {
+        flex: 1 0 100%;
+        margin-top: 4px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ls-logro,
+    .ls-filtros button,
+    .ls-boton {
+        transition: none;
+    }
+
+    .ls-logro--desbloqueado:hover,
+    .ls-boton:hover {
+        transform: none;
+    }
+}

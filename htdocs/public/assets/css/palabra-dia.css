@@ -1,0 +1,215 @@
+/* Palabra del día */
+.pd-cuerpo {
+    max-width: 560px;
+    margin: 0 auto;
+    padding-top: 22px;
+    text-align: center;
+}
+
+.pd-estadisticas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.pd-dato {
+    padding: 10px 8px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    color: #64748b;
+    background: #f8fafc;
+    font-size: .8rem;
+}
+
+.pd-dato strong {
+    display: block;
+    margin-top: 2px;
+    color: #14213d;
+    font-size: 1.35rem;
+}
+
+.pd-dato-racha {
+    border-color: #fed7aa;
+    background: #fff7ed;
+}
+
+.pd-dato-racha strong {
+    color: #ea580c;
+}
+
+.pd-tablero {
+    display: grid;
+    gap: 6px;
+    width: 100%;
+    max-width: calc(var(--columnas, 5) * 58px + (var(--columnas, 5) - 1) * 6px);
+    margin: 0 auto 18px;
+}
+
+.pd-fila {
+    display: grid;
+    grid-template-columns: repeat(var(--columnas, 5), 1fr);
+    gap: 6px;
+}
+
+.pd-celda {
+    display: grid;
+    aspect-ratio: 1;
+    place-items: center;
+    border: 2px solid #cbd5e1;
+    border-radius: 8px;
+    color: #172033;
+    background: #fff;
+    font-size: clamp(1rem, 4.5vw, 1.5rem);
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.pd-celda.pd-escrita {
+    border-color: #64748b;
+}
+
+.pd-correcta {
+    border-color: #16a34a;
+    color: #fff;
+    background: #16a34a;
+}
+
+.pd-presente {
+    border-color: #ca8a04;
+    color: #fff;
+    background: #ca8a04;
+}
+
+.pd-ausente {
+    border-color: #64748b;
+    color: #fff;
+    background: #64748b;
+}
+
+.pd-revelar {
+    animation: pd-voltear .45s ease both;
+}
+
+@keyframes pd-voltear {
+    0% { transform: rotateX(0); }
+    50% { transform: rotateX(90deg); }
+    100% { transform: rotateX(0); }
+}
+
+.pd-pista {
+    margin: 0 0 14px;
+    padding: 13px 15px;
+    border: 1px solid #dbeafe;
+    border-radius: 12px;
+    background: #f8fbff;
+    line-height: 1.55;
+}
+
+.pd-pista[hidden],
+.pd-resultado[hidden],
+.pd-boton-pista[hidden] {
+    display: none;
+}
+
+.pd-boton-pista {
+    margin-bottom: 14px;
+}
+
+.pd-teclado {
+    display: grid;
+    gap: 6px;
+    margin: 0 auto;
+}
+
+.pd-fila-teclado {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+}
+
+.pd-tecla {
+    flex: 1 1 0;
+    max-width: 44px;
+    min-height: 46px;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    color: #1e293b;
+    background: #e2e8f0;
+    font: inherit;
+    font-size: .95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .15s ease;
+}
+
+.pd-tecla.pd-tecla-ancha {
+    flex: 1.6 1 0;
+    max-width: 70px;
+    font-size: .72rem;
+}
+
+.pd-tecla:hover:not(:disabled) {
+    background: #cbd5e1;
+}
+
+.pd-tecla:disabled {
+    cursor: default;
+    opacity: .75;
+}
+
+.pd-tecla.pd-correcta {
+    color: #fff;
+    background: #16a34a;
+}
+
+.pd-tecla.pd-presente {
+    color: #fff;
+    background: #ca8a04;
+}
+
+.pd-tecla.pd-ausente {
+    color: #fff;
+    background: #64748b;
+}
+
+.pd-resultado {
+    display: grid;
+    gap: 6px;
+    margin-top: 20px;
+    padding: 16px;
+    border: 1px solid;
+    border-radius: 12px;
+    line-height: 1.5;
+}
+
+.pd-resultado-ok {
+    border-color: #86efac;
+    color: #14532d;
+    background: #f0fdf4;
+}
+
+.pd-resultado-fallo {
+    border-color: #fecaca;
+    color: #7f1d1d;
+    background: #fef2f2;
+}
+
+.pd-cuenta {
+    margin-top: 4px;
+    font-size: .88rem;
+}
+
+.pd-privado {
+    margin: 16px 0 0;
+    color: #64748b;
+    font-size: .82rem;
+}
+
+@media (max-width: 700px) {
+    .pd-tecla {
+        min-height: 44px;
+        font-size: .88rem;
+    }
+}

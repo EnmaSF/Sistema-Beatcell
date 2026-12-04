@@ -1,0 +1,501 @@
+/* ==========================================================
+   BeatCell · Sidebar del estudiante (todas las vistas)
+   Reemplaza a la barra superior. Lo carga _navegacion.php.
+   ========================================================== */
+:root {
+    --ancho-sidebar: 260px;
+    --sb-izq: calc(9px + clamp(12px, 4vw, 80px));
+}
+
+body.barra-lateral-minimizada { --ancho-sidebar: 82px; }
+body:has(> .barra-estudiante--evaluacion) { --ancho-sidebar: 82px; }
+
+/* Aislamiento: el sidebar se ve igual aunque la hoja de estilos de la página no
+   tenga reset de box-sizing ni defina la tipografía. */
+.barra-estudiante,
+.barra-estudiante *,
+.barra-estudiante *::before,
+.barra-estudiante *::after,
+.sidebar-menu-boton { box-sizing: border-box; }
+
+.barra-estudiante {
+    font-family: Arial, sans-serif;
+    line-height: 1.3;
+}
+
+/* ---------- Base: cajón lateral (celular y tablet) ---------- */
+.barra-estudiante {
+    position: fixed;
+    z-index: 60;
+    inset: 0 auto 0 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+    width: min(300px, 86vw);
+    margin: 0;
+    padding: 20px 15px 17px;
+    overflow: hidden;
+    border: 1px solid rgb(255 255 255 / 66%);
+    border-radius: 0 24px 24px 0;
+    background: linear-gradient(120deg, rgb(250 252 255 / 97%), rgb(255 247 245 / 95%));
+    box-shadow: 0 18px 42px rgb(0 8 28 / 28%), inset 0 1px 0 rgb(255 255 255 / 96%);
+    -webkit-backdrop-filter: blur(24px) saturate(145%);
+    backdrop-filter: blur(24px) saturate(145%);
+    color: #243247;
+    transform: translateX(-108%);
+    visibility: hidden;
+    transition: transform .28s ease, visibility .28s ease, width .32s cubic-bezier(.22, 1.2, .36, 1);
+}
+
+body.sidebar-abierto .barra-estudiante {
+    transform: none;
+    visibility: visible;
+}
+
+.sidebar-fondo {
+    position: fixed;
+    z-index: 50;
+    inset: 0;
+    background: rgb(7 20 38 / 52%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .25s ease;
+}
+
+body.sidebar-abierto .sidebar-fondo {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+body.sidebar-abierto { overflow: hidden; }
+
+/* Botón flotante de menú (solo celular/tablet; no es una barra) */
+.sidebar-menu-boton {
+    position: fixed;
+    z-index: 40;
+    top: 10px;
+    left: 10px;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid rgb(255 255 255 / 80%);
+    border-radius: 14px;
+    background: rgb(255 255 255 / 92%);
+    box-shadow: 0 6px 18px rgb(20 48 91 / 22%);
+    color: #205cc4;
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+body:has(> .barra-estudiante:not(.barra-estudiante--evaluacion)) {
+    padding-top: 56px;
+}
+
+/* ---------- Marca ---------- */
+.marca-estudiante {
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-items: center;
+    column-gap: 10px;
+    row-gap: 2px;
+    width: 100%;
+    padding: 0 8px;
+    color: #205cc4;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.marca-estudiante::before {
+    display: grid;
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid rgb(255 255 255 / 72%);
+    border-radius: 14px;
+    background: linear-gradient(145deg, #398cf5 0%, #0866e8 48%, #073b8b 100%);
+    box-shadow: 0 8px 18px rgb(8 102 232 / 24%), inset 0 1px 0 rgb(255 255 255 / 38%);
+    /* Logo: letra B mayúscula, blanca, sobre fondo azul */
+    content: "B";
+    color: #ffffff;
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    font-size: 1.7rem;
+    font-weight: 800;
+    line-height: 1;
+    text-shadow: 0 1px 2px rgb(7 59 139 / 35%);
+    animation: sb-logo-flotar .8s ease-in-out infinite;
+}
+
+.marca-estudiante-nombre {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 1.86rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -.025em;
+    background: linear-gradient(100deg, #174b9f 5%, #2475e5 38%, #38bdf8 62%, #5274e8 80%, #174b9f 100%);
+    background-size: 240% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: sb-logo-color 16s ease-in-out infinite;
+}
+
+.marca-estudiante-subtitulo {
+    grid-column: 2;
+    grid-row: 2;
+    margin: 0;
+    color: #60738f;
+    font-size: .72rem;
+    line-height: 1.2;
+    letter-spacing: .01em;
+}
+
+.marca-estudiante:hover::before,
+.marca-estudiante:focus-visible::before {
+    filter: brightness(1.08) saturate(1.1);
+}
+
+@keyframes sb-logo-flotar {
+    0%, 100% { transform: translateY(0) rotate(-3deg); }
+    50% { transform: translateY(-3px) rotate(2deg); }
+}
+
+@keyframes sb-logo-color {
+    0%, 50%, 100% { background-position: 0% 50%; }
+    25%, 75% { background-position: 100% 50%; }
+}
+
+/* ---------- Botón minimizar / cerrar ---------- */
+.boton-sidebar-toggle {
+    display: grid;
+    flex: 0 0 32px;
+    place-items: center;
+    align-self: flex-end;
+    width: 32px;
+    height: 32px;
+    margin: -10px 1px -10px 0;
+    padding: 0;
+    border: 1px solid rgb(255 255 255 / 78%);
+    border-radius: 10px;
+    background: rgb(255 255 255 / 58%);
+    box-shadow: 0 4px 12px rgb(31 72 133 / 10%), inset 0 1px 0 #fff;
+    color: #245aa5;
+    font: inherit;
+    font-size: 23px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background .2s ease, color .2s ease, transform .28s cubic-bezier(.22, 1.4, .36, 1);
+}
+
+.boton-sidebar-toggle:hover {
+    background: #fff;
+    color: #0b62cd;
+    transform: scale(1.08);
+}
+
+/* ---------- Navegación ---------- */
+.navegacion-estudiante {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 5px;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 13px 0;
+    border-top: 1px solid rgb(44 72 117 / 11%);
+    border-bottom: 1px solid rgb(44 72 117 / 11%);
+    scrollbar-width: thin;
+}
+
+.navegacion-estudiante a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 43px;
+    padding: 10px 15px;
+    border-radius: 13px;
+    color: #243b60;
+    font-size: .88rem;
+    font-weight: 700;
+    letter-spacing: -.01em;
+    text-decoration: none;
+    transition: background-color .22s ease, color .22s ease, box-shadow .22s ease, transform .22s ease;
+}
+
+.navegacion-estudiante a::before {
+    display: grid;
+    flex: 0 0 34px;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: rgb(58 106 175 / 10%);
+    color: #3f68a6;
+    font-size: 25px;
+    font-weight: 400;
+    line-height: 1;
+}
+
+.navegacion-estudiante a[href="principal.php"]::before { content: "⌂"; }
+.navegacion-estudiante a[href="cursos.php"]::before { content: "▤"; }
+.navegacion-estudiante a[href="ruta.php"]::before { content: "⌁"; }
+.navegacion-estudiante a[href="actividades.php"]::before { content: "✓"; }
+.navegacion-estudiante a[href="progreso.php"]::before { content: "▥"; }
+.navegacion-estudiante a[href="notas.php"]::before { content: "✎"; }
+.navegacion-estudiante a[href="historial.php"]::before { content: "◷"; }
+.navegacion-estudiante a[href="logros.php"]::before { content: "✦"; }
+.navegacion-estudiante a[href="rangos.php"]::before { content: "❖"; }
+.navegacion-estudiante a[href="taller_visual.php"]::before { content: "⌘"; }
+
+.navegacion-estudiante a:hover {
+    background: rgb(45 123 232 / 14%);
+    box-shadow: inset 0 0 0 1px rgb(67 143 255 / 18%), 0 4px 14px rgb(33 112 220 / 10%);
+    color: #075ed0;
+    transform: translateY(-2px);
+}
+
+.navegacion-estudiante a[aria-current="page"] {
+    background: linear-gradient(135deg, rgb(24 111 231 / 94%), rgb(72 137 242 / 92%));
+    box-shadow: 0 6px 16px rgb(28 105 220 / 24%), inset 0 1px 0 rgb(255 255 255 / 28%);
+    color: #fff;
+    transform: none;
+}
+
+.navegacion-estudiante a[aria-current="page"]::before {
+    background: rgb(255 255 255 / 20%);
+    color: #fff;
+}
+
+/* ---------- Cuenta ---------- */
+.cuenta-estudiante {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 14px;
+    min-width: 0;
+    margin: 0;
+    padding: 4px 5px 0;
+}
+
+.nombre-estudiante {
+    max-width: 100%;
+    overflow: hidden;
+    color: #294264;
+    font-size: .9rem;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.cuenta-estudiante form { width: 100%; margin: 0; }
+
+.cuenta-estudiante button {
+    width: 100%;
+    padding: 9px 13px;
+    border: 1px solid #cbdcf3;
+    border-radius: 10px;
+    background: #fff;
+    color: #24436f;
+    font: inherit;
+    font-size: .84rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color .2s ease, border-color .2s ease, transform .2s ease;
+}
+
+.cuenta-estudiante button:hover {
+    border-color: #8eb8f2;
+    background: #edf5ff;
+    transform: translateY(-1px);
+}
+
+.estado-evaluacion {
+    align-self: flex-start;
+    padding: 8px 12px;
+    border-radius: 999px;
+    background: #fff5db;
+    color: #78530b;
+    font-size: .84rem;
+    font-weight: 700;
+}
+
+.barra-estudiante a:focus-visible,
+.barra-estudiante button:focus-visible,
+.sidebar-menu-boton:focus-visible {
+    outline: 3px solid #3c8cff;
+    outline-offset: 3px;
+}
+
+/* Evaluación en curso: en celular el cajón no se muestra */
+@media (max-width: 1100px) {
+    .barra-estudiante--evaluacion { display: none; }
+}
+
+/* ---------- Escritorio: sidebar fijo a la izquierda ---------- */
+@media (min-width: 1101px) {
+    .sidebar-menu-boton,
+    .sidebar-fondo { display: none; }
+
+    body.sidebar-abierto { overflow: auto; }
+
+    .barra-estudiante {
+        z-index: 30;
+        inset: 18px auto 18px var(--sb-izq);
+        width: var(--ancho-sidebar);
+        gap: 24px;
+        padding: 23px 15px 17px;
+        border-radius: 25px;
+        transform: none;
+        visibility: visible;
+    }
+
+    /* Páginas que no son el inicio: el contenido se corre a la derecha del sidebar.
+       (El inicio ya calcula su propio margen en dashboard.css.) */
+    body:not(.pagina-inicio):has(> .barra-estudiante) {
+        padding: 20px 18px 20px calc(var(--sb-izq) + var(--ancho-sidebar) + 18px);
+        transition: padding-left .32s cubic-bezier(.22, 1.2, .36, 1);
+    }
+
+    body.pagina-inicio:has(> .barra-estudiante) { padding-top: 0; }
+
+    /* En las vistas claras el sidebar necesita borde y sombra más suaves */
+    body:not(.pagina-inicio) .barra-estudiante {
+        border-color: #d7e2f2;
+        box-shadow: 0 12px 32px rgb(30 52 82 / 14%), inset 0 1px 0 rgb(255 255 255 / 96%);
+    }
+
+    body.pagina-inicio .barra-estudiante {
+        transition: width .32s cubic-bezier(.22, 1.2, .36, 1);
+    }
+
+    /* Minimizado (también se fuerza durante una evaluación) */
+    body.barra-lateral-minimizada .barra-estudiante,
+    .barra-estudiante--evaluacion {
+        gap: 17px;
+        padding: 20px 10px 13px;
+    }
+
+    body.barra-lateral-minimizada .marca-estudiante,
+    .barra-estudiante--evaluacion .marca-estudiante {
+        display: flex;
+        align-items: center;
+        padding: 0;
+    }
+
+    body.barra-lateral-minimizada .marca-estudiante::before,
+    .barra-estudiante--evaluacion .marca-estudiante::before { margin: 0 auto; }
+
+    body.barra-lateral-minimizada .marca-estudiante-nombre,
+    body.barra-lateral-minimizada .marca-estudiante-subtitulo,
+    body.barra-lateral-minimizada .nombre-estudiante,
+    .barra-estudiante--evaluacion .marca-estudiante-nombre,
+    .barra-estudiante--evaluacion .marca-estudiante-subtitulo { display: none; }
+
+    body.barra-lateral-minimizada .boton-sidebar-toggle {
+        align-self: center;
+        margin: -5px 0;
+    }
+
+    .barra-estudiante--evaluacion .boton-sidebar-toggle { display: none; }
+
+    body.barra-lateral-minimizada .navegacion-estudiante a {
+        justify-content: center;
+        gap: 0;
+        padding-right: 0;
+        padding-left: 0;
+        font-size: 0;
+    }
+
+    body.barra-lateral-minimizada .cuenta-estudiante,
+    .barra-estudiante--evaluacion .cuenta-estudiante {
+        align-items: center;
+        gap: 9px;
+        padding: 12px 0 0;
+    }
+
+    body.barra-lateral-minimizada .rango-insignia--chica {
+        display: grid;
+        place-items: center;
+        width: 42px;
+        height: 42px;
+        padding: 0;
+        border-radius: 13px;
+    }
+
+    body.barra-lateral-minimizada .rango-insignia--chica .rango-nombre {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    body.barra-lateral-minimizada .cuenta-estudiante form {
+        width: 42px;
+        margin: 0 auto;
+    }
+
+    body.barra-lateral-minimizada .cuenta-estudiante button {
+        display: grid;
+        place-items: center;
+        width: 42px;
+        height: 40px;
+        padding: 0;
+        font-size: 0;
+    }
+
+    body.barra-lateral-minimizada .cuenta-estudiante button::before {
+        content: "↪";
+        color: #205cc4;
+        font-size: 19px;
+        line-height: 1;
+    }
+
+    /* Chip de "Evaluación en curso" reducido a un ícono */
+    .barra-estudiante--evaluacion .estado-evaluacion {
+        display: grid;
+        place-items: center;
+        align-self: center;
+        width: 42px;
+        height: 42px;
+        padding: 0;
+        border-radius: 13px;
+        font-size: 0;
+    }
+
+    .barra-estudiante--evaluacion .estado-evaluacion::before {
+        content: "⏱";
+        font-size: 20px;
+    }
+
+    .barra-estudiante--evaluacion { flex: none; }
+    .barra-estudiante--evaluacion .cuenta-estudiante { margin-top: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .marca-estudiante::before,
+    .marca-estudiante-nombre { animation: none; }
+
+    .barra-estudiante,
+    .sidebar-fondo,
+    body:not(.pagina-inicio):has(> .barra-estudiante) { transition: none; }
+}
+
+@media print {
+    .barra-estudiante,
+    .sidebar-menu-boton,
+    .sidebar-fondo { display: none !important; }
+
+    body:has(> .barra-estudiante) { padding: 0 !important; }
+}

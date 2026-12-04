@@ -1,0 +1,446 @@
+/* Identidad visual de Inicio aplicada a las vistas del estudiante. */
+
+:root {
+    --bc-panel-texto: #243653;
+    --bc-panel-suave: #687086;
+    --bc-panel-borde: rgb(255 255 255 / 88%);
+    --bc-panel-fondo: linear-gradient(
+        140deg,
+        rgb(255 255 255 / 86%),
+        rgb(245 248 255 / 76%) 68%,
+        rgb(255 244 241 / 75%)
+    );
+    --bc-panel-sombra: 0 10px 28px rgb(28 49 87 / 11%),
+        inset 0 1px 0 rgb(255 255 255 / 98%);
+}
+
+html.beatcell-vistas-inicio body {
+    min-height: 100vh;
+    margin: 0;
+    color: var(--bc-panel-texto);
+    font-family: Arial, sans-serif;
+    background-color: #10172c;
+    background-image:
+        linear-gradient(rgb(197 218 255 / 2.4%) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(197 218 255 / 2.4%) 1px, transparent 1px),
+        radial-gradient(ellipse at 12% 12%, rgb(33 127 255 / 20%), transparent 33%),
+        radial-gradient(ellipse at 88% 18%, rgb(237 128 133 / 16%), transparent 29%),
+        radial-gradient(ellipse at 55% 94%, rgb(63 94 199 / 18%), transparent 38%),
+        linear-gradient(145deg, #081426 0%, #111a31 53%, #10172c 100%);
+    background-attachment: fixed;
+}
+
+html.beatcell-vistas-inicio body::before {
+    position: fixed;
+    z-index: -1;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at 24% 28%, rgb(28 125 255 / 22%), transparent 27%),
+        radial-gradient(ellipse at 76% 38%, rgb(242 143 139 / 20%), transparent 25%),
+        radial-gradient(ellipse at 54% 82%, rgb(255 191 148 / 10%), transparent 24%);
+    content: "";
+    pointer-events: none;
+    animation: bc-fondo-resplandor 18s ease-in-out infinite alternate;
+}
+
+/* Superficie principal: vidrio translúcido, borde amplio y esquinas redondeadas. */
+html.beatcell-vistas-inicio .contenedor-cursos,
+html.beatcell-vistas-inicio .contenedor-rutas,
+html.beatcell-vistas-inicio .contenedor-actividades,
+html.beatcell-vistas-inicio .contenedor-progreso,
+html.beatcell-vistas-inicio .contenedor-notas,
+html.beatcell-vistas-inicio .contenedor-historial,
+html.beatcell-vistas-inicio .taller-contenedor {
+    position: relative;
+    width: min(1280px, calc(100% - 40px));
+    max-width: 1280px;
+    min-height: calc(100vh - 100px);
+    margin: 14px auto 24px;
+    padding: 24px clamp(18px, 2.5vw, 30px) 32px;
+    overflow: hidden;
+    border: 1px solid rgb(255 255 255 / 56%);
+    border-radius: 26px;
+    background: linear-gradient(
+        145deg,
+        rgb(241 247 255 / 77%),
+        rgb(255 245 243 / 72%)
+    );
+    box-shadow:
+        0 26px 70px rgb(0 8 28 / 34%),
+        0 0 44px rgb(237 143 142 / 9%);
+    -webkit-backdrop-filter: blur(26px) saturate(135%);
+    backdrop-filter: blur(26px) saturate(135%);
+}
+
+html.beatcell-vistas-inicio .contenedor-cursos::before,
+html.beatcell-vistas-inicio .contenedor-rutas::before,
+html.beatcell-vistas-inicio .contenedor-actividades::before,
+html.beatcell-vistas-inicio .contenedor-progreso::before,
+html.beatcell-vistas-inicio .contenedor-notas::before,
+html.beatcell-vistas-inicio .contenedor-historial::before,
+html.beatcell-vistas-inicio .taller-contenedor::before {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(
+        132deg,
+        rgb(255 255 255 / 32%),
+        transparent 40%,
+        rgb(255 185 177 / 9%) 78%,
+        rgb(104 172 255 / 8%)
+    );
+    background-size: 180% 180%;
+    content: "";
+    pointer-events: none;
+    animation: bc-reflejo-panel 18s ease-in-out infinite alternate;
+}
+
+html.beatcell-vistas-inicio .contenedor-cursos > *,
+html.beatcell-vistas-inicio .contenedor-rutas > *,
+html.beatcell-vistas-inicio .contenedor-actividades > *,
+html.beatcell-vistas-inicio .contenedor-progreso > *,
+html.beatcell-vistas-inicio .contenedor-notas > *,
+html.beatcell-vistas-inicio .contenedor-historial > *,
+html.beatcell-vistas-inicio .taller-contenedor > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Encabezados y títulos con la misma jerarquía tipográfica de Inicio. */
+html.beatcell-vistas-inicio .encabezado-cursos,
+html.beatcell-vistas-inicio .encabezado-rutas,
+html.beatcell-vistas-inicio .encabezado-actividades,
+html.beatcell-vistas-inicio .encabezado-progreso,
+html.beatcell-vistas-inicio .encabezado-historial,
+html.beatcell-vistas-inicio .notas-encabezado,
+html.beatcell-vistas-inicio .taller-encabezado,
+html.beatcell-vistas-inicio .pcb-cabecera {
+    border: 1px solid rgb(255 255 255 / 24%);
+    border-radius: 21px;
+    background:
+        radial-gradient(ellipse at 86% 18%, rgb(243 143 142 / 46%), transparent 36%),
+        linear-gradient(112deg, #0a4385 0%, #0b5eb7 55%, #66549e 100%);
+    color: #fff;
+    box-shadow:
+        0 18px 38px rgb(22 54 111 / 22%),
+        0 0 30px rgb(237 137 139 / 12%),
+        inset 0 1px 0 rgb(255 255 255 / 24%);
+}
+
+html.beatcell-vistas-inicio .encabezado-cursos h1,
+html.beatcell-vistas-inicio .encabezado-rutas h1,
+html.beatcell-vistas-inicio .encabezado-actividades h1,
+html.beatcell-vistas-inicio .encabezado-progreso h1,
+html.beatcell-vistas-inicio .encabezado-historial h1,
+html.beatcell-vistas-inicio .notas-encabezado h1,
+html.beatcell-vistas-inicio .taller-encabezado h1,
+html.beatcell-vistas-inicio .pcb-cabecera h1 {
+    color: #fff;
+}
+
+html.beatcell-vistas-inicio .encabezado-cursos p,
+html.beatcell-vistas-inicio .encabezado-rutas p,
+html.beatcell-vistas-inicio .encabezado-actividades p,
+html.beatcell-vistas-inicio .encabezado-progreso p,
+html.beatcell-vistas-inicio .encabezado-historial p,
+html.beatcell-vistas-inicio .notas-encabezado p,
+html.beatcell-vistas-inicio .taller-encabezado p,
+html.beatcell-vistas-inicio .pcb-cabecera p {
+    color: #edf4ff;
+}
+
+/* Tarjetas, bloques de datos y filtros con el acabado glass de Inicio. */
+html.beatcell-vistas-inicio .tarjeta-curso,
+html.beatcell-vistas-inicio .tarjeta-ruta,
+html.beatcell-vistas-inicio .curso-ruta,
+html.beatcell-vistas-inicio .tarjeta-actividad,
+html.beatcell-vistas-inicio .filtros-actividades,
+html.beatcell-vistas-inicio .buscador-curso,
+html.beatcell-vistas-inicio .dato-progreso,
+html.beatcell-vistas-inicio .resumen-general,
+html.beatcell-vistas-inicio .resumen-progreso,
+html.beatcell-vistas-inicio .resultados-recientes,
+html.beatcell-vistas-inicio .resultado-historial,
+html.beatcell-vistas-inicio .resumen-historial,
+html.beatcell-vistas-inicio .nota-bloque,
+html.beatcell-vistas-inicio .nota-curso,
+html.beatcell-vistas-inicio .nota-modulo,
+html.beatcell-vistas-inicio .nota-tema,
+html.beatcell-vistas-inicio .ficha-panel,
+html.beatcell-vistas-inicio .pcb-panel,
+html.beatcell-vistas-inicio .taller-distribucion {
+    border: 1px solid var(--bc-panel-borde);
+    border-radius: 17px;
+    background: var(--bc-panel-fondo);
+    color: var(--bc-panel-texto);
+    box-shadow: var(--bc-panel-sombra);
+    -webkit-backdrop-filter: blur(18px) saturate(135%);
+    backdrop-filter: blur(18px) saturate(135%);
+    transition:
+        transform .3s cubic-bezier(.2, .8, .2, 1),
+        box-shadow .3s ease,
+        border-color .3s ease,
+        filter .3s ease;
+}
+
+html.beatcell-vistas-inicio .tarjeta-curso:hover,
+html.beatcell-vistas-inicio .tarjeta-ruta:hover,
+html.beatcell-vistas-inicio .curso-ruta:hover,
+html.beatcell-vistas-inicio .tarjeta-actividad:hover,
+html.beatcell-vistas-inicio .dato-progreso:hover,
+html.beatcell-vistas-inicio .nota-bloque:hover,
+html.beatcell-vistas-inicio .ficha-panel:hover,
+html.beatcell-vistas-inicio .pcb-panel:hover {
+    z-index: 2;
+    border-color: rgb(255 255 255 / 98%);
+    box-shadow:
+        0 20px 38px rgb(22 68 140 / 17%),
+        0 0 26px rgb(237 137 139 / 16%),
+        inset 0 1px 0 #fff;
+    transform: translateY(-4px);
+}
+
+/* Cursos distribuidos en columnas sin alterar el contenido de sus tarjetas. */
+html.beatcell-vistas-inicio .lista-cursos:not(.lista-cursos--cuatro) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+html.beatcell-vistas-inicio .lista-cursos > *,
+html.beatcell-vistas-inicio .lista-rutas > *,
+html.beatcell-vistas-inicio .lista-actividades > * {
+    min-width: 0;
+}
+
+/* Textos y controles mantienen una sola familia y contraste legible. */
+html.beatcell-vistas-inicio .contenedor-cursos,
+html.beatcell-vistas-inicio .contenedor-rutas,
+html.beatcell-vistas-inicio .contenedor-actividades,
+html.beatcell-vistas-inicio .contenedor-progreso,
+html.beatcell-vistas-inicio .contenedor-notas,
+html.beatcell-vistas-inicio .contenedor-historial,
+html.beatcell-vistas-inicio .taller-contenedor {
+    font-family: Arial, sans-serif;
+}
+
+html.beatcell-vistas-inicio .contenedor-cursos p,
+html.beatcell-vistas-inicio .contenedor-rutas p,
+html.beatcell-vistas-inicio .contenedor-actividades p,
+html.beatcell-vistas-inicio .contenedor-progreso p,
+html.beatcell-vistas-inicio .contenedor-notas p,
+html.beatcell-vistas-inicio .contenedor-historial p,
+html.beatcell-vistas-inicio .taller-contenedor p {
+    line-height: 1.5;
+}
+
+html.beatcell-vistas-inicio .contenedor-cursos h2,
+html.beatcell-vistas-inicio .contenedor-rutas h2,
+html.beatcell-vistas-inicio .contenedor-actividades h2,
+html.beatcell-vistas-inicio .contenedor-progreso h2,
+html.beatcell-vistas-inicio .contenedor-notas h2,
+html.beatcell-vistas-inicio .contenedor-historial h2,
+html.beatcell-vistas-inicio .taller-contenedor h2 {
+    color: #10254d;
+}
+
+html.beatcell-vistas-inicio .contenedor-cursos .texto,
+html.beatcell-vistas-inicio .contenedor-rutas .descripcion-pagina,
+html.beatcell-vistas-inicio .contenedor-actividades .descripcion-actividad,
+html.beatcell-vistas-inicio .contenedor-progreso .dato-ayuda,
+html.beatcell-vistas-inicio .contenedor-notas .notas-etiqueta,
+html.beatcell-vistas-inicio .contenedor-historial .sobrelinea,
+html.beatcell-vistas-inicio .taller-contenedor .ficha-etiqueta {
+    color: var(--bc-panel-suave);
+}
+
+html.beatcell-vistas-inicio .contenedor-cursos .boton,
+html.beatcell-vistas-inicio .contenedor-rutas .accion-ruta,
+html.beatcell-vistas-inicio .contenedor-actividades .boton,
+html.beatcell-vistas-inicio .contenedor-actividades .btn-resolver,
+html.beatcell-vistas-inicio .contenedor-historial .boton-principal,
+html.beatcell-vistas-inicio .taller-contenedor .modo-boton,
+html.beatcell-vistas-inicio .taller-contenedor .reto-siguiente {
+    border-radius: 10px;
+}
+
+html.beatcell-vistas-inicio table {
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+    border-radius: 13px;
+}
+
+html.beatcell-vistas-inicio th {
+    color: #17345d;
+}
+
+html.beatcell-vistas-inicio a:focus-visible,
+html.beatcell-vistas-inicio button:focus-visible,
+html.beatcell-vistas-inicio summary:focus-visible,
+html.beatcell-vistas-inicio input:focus-visible,
+html.beatcell-vistas-inicio select:focus-visible {
+    outline: 3px solid rgb(32 117 225 / 38%);
+    outline-offset: 3px;
+}
+
+@keyframes bc-fondo-resplandor {
+    from {
+        opacity: .65;
+        transform: scale(1);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.04);
+    }
+}
+
+@keyframes bc-reflejo-panel {
+    from {
+        background-position: 0% 0%;
+    }
+
+    to {
+        background-position: 100% 100%;
+    }
+}
+
+@media (max-width: 1050px) {
+    html.beatcell-vistas-inicio .lista-cursos:not(.lista-cursos--cuatro) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 760px) {
+    html.beatcell-vistas-inicio .contenedor-cursos,
+    html.beatcell-vistas-inicio .contenedor-rutas,
+    html.beatcell-vistas-inicio .contenedor-actividades,
+    html.beatcell-vistas-inicio .contenedor-progreso,
+    html.beatcell-vistas-inicio .contenedor-notas,
+    html.beatcell-vistas-inicio .contenedor-historial,
+    html.beatcell-vistas-inicio .taller-contenedor {
+        width: calc(100% - 20px);
+        min-height: calc(100vh - 76px);
+        margin-top: 10px;
+        padding: 18px 14px 26px;
+        border-radius: 20px;
+        background: linear-gradient(
+            145deg,
+            rgb(241 247 255 / 88%),
+            rgb(255 245 243 / 84%)
+        );
+        -webkit-backdrop-filter: blur(20px) saturate(130%);
+        backdrop-filter: blur(20px) saturate(130%);
+    }
+}
+
+@media (max-width: 560px) {
+    html.beatcell-vistas-inicio .lista-cursos:not(.lista-cursos--cuatro) {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 13px;
+    }
+
+    html.beatcell-vistas-inicio .contenedor-cursos,
+    html.beatcell-vistas-inicio .contenedor-rutas,
+    html.beatcell-vistas-inicio .contenedor-actividades,
+    html.beatcell-vistas-inicio .contenedor-progreso,
+    html.beatcell-vistas-inicio .contenedor-notas,
+    html.beatcell-vistas-inicio .contenedor-historial,
+    html.beatcell-vistas-inicio .taller-contenedor {
+        width: calc(100% - 12px);
+        padding: 14px 10px 22px;
+        border-radius: 17px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html.beatcell-vistas-inicio *,
+    html.beatcell-vistas-inicio *::before,
+    html.beatcell-vistas-inicio *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+/* Al pasar el cursor, la tarjeta activa gana presencia como en Inicio. */
+html.beatcell-vistas-inicio .lista-cursos:has(.tarjeta-curso:hover) .tarjeta-curso:not(:hover),
+html.beatcell-vistas-inicio .lista-rutas:has(.tarjeta-ruta:hover) .tarjeta-ruta:not(:hover),
+html.beatcell-vistas-inicio .lista-actividades:has(.tarjeta-actividad:hover) .tarjeta-actividad:not(:hover) {
+    opacity: .62;
+    filter: saturate(.72);
+    transform: scale(.99);
+}
+
+html.beatcell-vistas-inicio .tarjeta-curso,
+html.beatcell-vistas-inicio .tarjeta-ruta,
+html.beatcell-vistas-inicio .tarjeta-actividad,
+html.beatcell-vistas-inicio .dato-progreso,
+html.beatcell-vistas-inicio .nota-bloque,
+html.beatcell-vistas-inicio .ficha-panel,
+html.beatcell-vistas-inicio .pcb-panel {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+html.beatcell-vistas-inicio .tarjeta-curso::after,
+html.beatcell-vistas-inicio .tarjeta-ruta::after,
+html.beatcell-vistas-inicio .tarjeta-actividad::after,
+html.beatcell-vistas-inicio .dato-progreso::after,
+html.beatcell-vistas-inicio .nota-bloque::after,
+html.beatcell-vistas-inicio .ficha-panel::after,
+html.beatcell-vistas-inicio .pcb-panel::after {
+    position: absolute;
+    z-index: 2;
+    top: -45%;
+    left: -80%;
+    width: 48%;
+    height: 190%;
+    background: linear-gradient(
+        105deg,
+        transparent 8%,
+        rgb(255 255 255 / 10%) 38%,
+        rgb(255 255 255 / 62%) 50%,
+        rgb(255 255 255 / 12%) 62%,
+        transparent 92%
+    );
+    content: "";
+    opacity: 0;
+    pointer-events: none;
+    transform: skewX(-18deg);
+}
+
+html.beatcell-vistas-inicio .tarjeta-curso:hover::after,
+html.beatcell-vistas-inicio .tarjeta-ruta:hover::after,
+html.beatcell-vistas-inicio .tarjeta-actividad:hover::after,
+html.beatcell-vistas-inicio .dato-progreso:hover::after,
+html.beatcell-vistas-inicio .nota-bloque:hover::after,
+html.beatcell-vistas-inicio .ficha-panel:hover::after,
+html.beatcell-vistas-inicio .pcb-panel:hover::after {
+    opacity: 1;
+    animation: bc-destello-tarjeta 850ms ease-out both;
+}
+
+@keyframes bc-destello-tarjeta {
+    from {
+        left: -80%;
+    }
+
+    to {
+        left: 140%;
+    }
+}
+
+@media (max-width: 700px) {
+    html.beatcell-vistas-inicio .lista-cursos:has(.tarjeta-curso:hover) .tarjeta-curso:not(:hover),
+    html.beatcell-vistas-inicio .lista-rutas:has(.tarjeta-ruta:hover) .tarjeta-ruta:not(:hover),
+    html.beatcell-vistas-inicio .lista-actividades:has(.tarjeta-actividad:hover) .tarjeta-actividad:not(:hover) {
+        opacity: 1;
+        filter: none;
+        transform: none;
+    }
+}

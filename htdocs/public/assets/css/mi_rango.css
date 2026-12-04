@@ -1,0 +1,416 @@
+/*
+ * Vista de rangos (pages/estudiante/rangos.php). Archivo: mi_rango.css
+ * (no se llama rangos.css porque ese nombre ya lo usa la insignia de la barra lateral).
+ * Copia el diseño de la vista de logros (cabecera azul, tarjetas blancas, filas con icono cuadrado
+ * y barras de progreso) para que todas las páginas del estudiante se vean iguales.
+ * Todo está limitado a clases "rg-" y a body.pagina-rangos, así que no afecta a otras páginas.
+ */
+.pagina-rangos *,
+.pagina-rangos *::before,
+.pagina-rangos *::after {
+    box-sizing: border-box;
+}
+
+.pagina-rangos {
+    min-height: 100vh;
+    background: #f1f4f8;
+    color: #172334;
+    font-family: "Segoe UI", Arial, sans-serif;
+    line-height: 1.5;
+    --rg-azul: #205cc4;
+    --rg-azul-oscuro: #174b9f;
+    --rg-azul-claro: #3979df;
+    --rg-azul-fondo: #eaf1ff;
+    --rg-texto: #20263a;
+    --rg-suave: #687086;
+    --rg-borde: #e0e5ef;
+    --rg-sombra: 0 4px 14px rgb(25 38 56 / 4%);
+    --rg-verde: #24683b;
+    --rg-verde-fondo: #edf8f0;
+    --rg-verde-borde: #b8dfc4;
+}
+
+.rg-pagina {
+    width: min(960px, calc(100% - 40px));
+    margin: 0 auto;
+    padding: 24px 0 48px;
+    color: var(--rg-texto);
+}
+
+/* ---- Cabecera ---- */
+.rg-cabecera {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 16px;
+    padding: 22px 26px;
+    border-radius: 14px;
+    background: linear-gradient(125deg, #174b9f, #3979df);
+    box-shadow: 0 12px 28px rgb(32 92 196 / 16%);
+    color: #fff;
+}
+
+.rg-capsula {
+    display: grid;
+    place-items: center;
+    flex: 0 0 128px;
+    height: 128px;
+    border: 1px solid rgb(255 255 255 / 35%);
+    border-radius: 12px;
+    background: rgb(255 255 255 / 16%);
+    font-size: 2.7rem;
+    line-height: 1;
+}
+
+/* Imagen del rango de la cabecera: grande, con una sombra suave para que destaque */
+.rg-capsula .rango-emblema {
+    --rango-tam: 108px;
+    filter: drop-shadow(0 6px 10px rgb(0 0 0 / 28%));
+}
+
+.rg-titulos {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.rg-etiqueta {
+    margin: 0 0 6px;
+    color: #dceaff;
+    font-size: .82rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+
+.rg-titulos h1 {
+    margin: 0 0 6px;
+    color: #fff;
+    font-size: clamp(1.6rem, 4vw, 2rem);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.rg-subtitulo {
+    margin: 0;
+    color: #edf4ff;
+}
+
+.rg-acciones {
+    display: flex;
+    flex: 0 0 auto;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.rg-enlace {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 14px;
+    border: 1px solid rgb(255 255 255 / 45%);
+    border-radius: 8px;
+    background: rgb(255 255 255 / 12%);
+    color: #fff;
+    font-size: .88rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background .18s ease;
+}
+
+.rg-enlace:hover {
+    background: rgb(255 255 255 / 24%);
+}
+
+.rg-enlace:focus-visible,
+.rg-boton:focus-visible {
+    outline: 3px solid #2c65c8;
+    outline-offset: 2px;
+}
+
+.rg-cabecera .rg-enlace:focus-visible {
+    outline-color: #fff;
+}
+
+/* ---- Tarjetas y barra de progreso ---- */
+.rg-tarjeta {
+    margin-bottom: 16px;
+    padding: 18px 20px;
+    border: 1px solid var(--rg-borde);
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: var(--rg-sombra);
+}
+
+.rg-linea {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px 16px;
+    margin-bottom: 10px;
+}
+
+.rg-linea h2 {
+    margin: 0;
+    color: var(--rg-texto);
+    font-size: 1.05rem;
+}
+
+.rg-cifras {
+    margin: 0;
+    color: var(--rg-suave);
+}
+
+.rg-cifras strong {
+    color: var(--rg-azul-oscuro);
+    font-weight: 700;
+}
+
+.rg-barra {
+    height: 12px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #e3eaf6;
+}
+
+.rg-barra > span {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(120deg, var(--rg-azul), var(--rg-azul-claro));
+}
+
+.rg-pista {
+    margin: 14px 0 0;
+    color: var(--rg-suave);
+    font-size: .92rem;
+}
+
+.rg-pista strong {
+    color: var(--rg-texto);
+}
+
+.rg-completo {
+    margin: 14px 0 0;
+    padding: 9px 12px;
+    border: 1px solid var(--rg-verde-borde);
+    border-radius: 8px;
+    background: var(--rg-verde-fondo);
+    color: var(--rg-verde);
+    font-size: .92rem;
+    font-weight: 700;
+}
+
+/* ---- Filas (origen de los puntos y escalera de rangos) ---- */
+.rg-lista {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.rg-fila {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 18px 12px 12px;
+    border: 1px solid var(--rg-borde);
+    border-radius: 12px;
+    background: #f7f9fc;
+    box-shadow: var(--rg-sombra);
+    transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+
+.rg-fila--alcanzado,
+.rg-fila--actual {
+    background: linear-gradient(90deg, var(--rg-azul-fondo) 0%, #fff 55%);
+}
+
+.rg-fila--alcanzado:hover,
+.rg-fila--actual:hover {
+    transform: translateY(-1px);
+    border-color: #c6d8f7;
+    box-shadow: 0 10px 22px rgb(30 52 82 / 8%);
+}
+
+.rg-fila--actual {
+    border-color: var(--rg-azul-claro);
+}
+
+.rg-icono {
+    display: grid;
+    place-items: center;
+    flex: 0 0 76px;
+    width: 76px;
+    height: 76px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: linear-gradient(145deg, var(--rg-azul-claro), var(--rg-azul-oscuro));
+    box-shadow: 0 6px 14px rgb(32 92 196 / 22%);
+    font-size: 1.7rem;
+    line-height: 1;
+}
+
+.rg-icono .rango-emblema {
+    --rango-tam: 64px;
+}
+
+/* Icono de rango: fondo claro con el tono del rango (las filas bloqueadas siguen en gris) */
+.rg-icono--rango {
+    background: var(--rango-fondo, #eaf1ff);
+    border: 1px solid var(--rango-claro, #c6d8f7);
+    box-shadow: none;
+}
+
+/* Bloqueado: icono en escala de grises, igual que los logros pendientes */
+.rg-fila--bloqueado .rg-icono {
+    background: #e3e8f0;
+    box-shadow: none;
+    filter: grayscale(1);
+}
+
+.rg-fila--bloqueado .rg-icono > * {
+    opacity: .6;
+}
+
+.rg-detalle {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.rg-detalle h3 {
+    margin: 0 0 2px;
+    color: var(--rg-texto);
+    font-size: 1.02rem;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.rg-fila--bloqueado .rg-detalle h3 {
+    color: #5b667a;
+}
+
+.rg-detalle p {
+    margin: 0;
+    color: #596176;
+    font-size: .88rem;
+}
+
+.rg-valor {
+    flex: 0 0 auto;
+    color: var(--rg-azul-oscuro);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.rg-estado {
+    flex: 0 0 auto;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: #eef1f6;
+    color: var(--rg-suave);
+    font-size: .74rem;
+    font-weight: 700;
+    letter-spacing: .03em;
+    text-transform: uppercase;
+}
+
+.rg-estado--ok {
+    background: var(--rg-verde-fondo);
+    color: var(--rg-verde);
+}
+
+.rg-estado--actual {
+    background: var(--rg-azul);
+    color: #fff;
+}
+
+/* ---- Error ---- */
+.rg-vacio {
+    padding: 28px 24px;
+    border: 1px solid var(--rg-borde);
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: var(--rg-sombra);
+    text-align: center;
+}
+
+.rg-aviso-error {
+    margin: 0 0 16px;
+    padding: 12px 14px;
+    border: 1px solid #f2caca;
+    border-radius: 8px;
+    background: #fff0f0;
+    color: #9b1c1c;
+}
+
+.rg-boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 16px;
+    border-radius: 8px;
+    background: linear-gradient(120deg, var(--rg-azul), var(--rg-azul-claro));
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background .18s ease, transform .18s ease;
+}
+
+.rg-boton:hover {
+    background: var(--rg-azul-oscuro);
+    transform: translateY(-1px);
+}
+
+/* ---- Pantallas pequeñas ---- */
+@media (max-width: 680px) {
+    .rg-pagina {
+        width: calc(100% - 24px);
+        padding: 16px 0 32px;
+    }
+
+    .rg-cabecera {
+        flex-wrap: wrap;
+        gap: 14px;
+        padding: 18px 16px;
+    }
+
+    .rg-capsula {
+        flex-basis: 96px;
+        height: 96px;
+        font-size: 2rem;
+    }
+
+    .rg-capsula .rango-emblema {
+        --rango-tam: 80px;
+    }
+
+    .rg-acciones {
+        flex: 1 0 100%;
+    }
+
+    .rg-fila {
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 12px;
+    }
+
+    .rg-detalle {
+        flex: 1 1 calc(100% - 140px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rg-fila,
+    .rg-enlace,
+    .rg-boton {
+        transition: none;
+    }
+
+    .rg-fila--alcanzado:hover,
+    .rg-fila--actual:hover,
+    .rg-boton:hover {
+        transform: none;
+    }
+}

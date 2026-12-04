@@ -1,0 +1,808 @@
+:root {
+    --azul: #2458a6;
+    --azul-oscuro: #193f79;
+    --fondo: #f3f6fb;
+    --texto: #243247;
+    --borde: #dce4ef;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--fondo);
+    color: var(--texto);
+    line-height: 1.6;
+}
+
+.contenedor-rutas {
+    width: min(1100px, 92%);
+    margin: 32px auto;
+}
+
+.navegacion-rutas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+a {
+    color: var(--azul);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.encabezado-rutas {
+    margin-bottom: 28px;
+}
+
+h1 {
+    margin: 0 0 8px;
+    font-size: clamp(26px, 4vw, 36px);
+    color: var(--azul-oscuro);
+}
+
+h2,
+h3,
+h4 {
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.tarjeta-ruta {
+    background: white;
+    border: 1px solid var(--borde);
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 14px rgb(25 63 121 / 5%);
+}
+
+.tarjeta-ruta h2,
+.tarjeta-ruta h3 {
+    margin-top: 0;
+}
+
+p {
+    overflow-wrap: anywhere;
+}
+
+.campo {
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #bbc9dc;
+    border-radius: 8px;
+    background: white;
+    color: var(--texto);
+    font: inherit;
+}
+
+textarea {
+    resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid var(--azul);
+    outline-offset: 2px;
+}
+
+button {
+    padding: 11px 18px;
+    border: none;
+    border-radius: 8px;
+    background: var(--azul);
+    color: white;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: var(--azul-oscuro);
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid #679af0;
+    outline-offset: 3px;
+}
+
+.tarjeta-ruta > form + form,
+.tarjeta-ruta > a + form {
+    margin-top: 16px;
+}
+
+.mensaje-error,
+.mensaje-exito {
+    padding: 14px 18px;
+    border-radius: 8px;
+    border: 1px solid;
+    margin-bottom: 20px;
+}
+
+.mensaje-error {
+    background: #fff0f0;
+    color: #8c2323;
+    border-color: #efbcbc;
+}
+
+.mensaje-exito {
+    background: #edf8f0;
+    color: #24683b;
+    border-color: #b8dfc4;
+}
+
+.curso-ruta {
+    padding: 18px;
+    margin-top: 16px;
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    background: #f8faff;
+}
+
+.progreso-ruta {
+    margin: 20px 0 24px;
+    padding: 18px;
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    background: #f8faff;
+}
+
+.progreso-ruta-resumen,
+.curso-ruta-estado {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.progreso-ruta-resumen {
+    margin-bottom: 10px;
+}
+
+.progreso-ruta-resumen span,
+.curso-ruta-estado > span:last-child {
+    color: #52647e;
+    font-size: .92rem;
+}
+
+.barra-progreso {
+    height: 11px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #e2eaf5;
+}
+
+.barra-progreso span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--azul);
+    transition: width .25s ease;
+}
+
+.barra-progreso--curso {
+    height: 8px;
+    margin: 8px 0 14px;
+}
+
+.estado-progreso {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: .84rem;
+    font-weight: 700;
+}
+
+.estado-progreso--pendiente {
+    color: #475569;
+    background: #e9eef5;
+}
+
+.estado-progreso--activo {
+    color: #1748a0;
+    background: #e7efff;
+}
+
+.estado-progreso--completado {
+    color: #166534;
+    background: #e8f7ed;
+}
+
+.accion-ruta {
+    display: inline-flex;
+    justify-content: center;
+    margin-top: 14px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    color: #fff;
+    background: var(--azul);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.accion-ruta:hover {
+    color: #fff;
+    background: var(--azul-oscuro);
+    text-decoration: none;
+}
+
+.accion-ruta--curso {
+    margin-top: 4px;
+}
+
+.curso-ruta h4 {
+    margin: 0 0 8px;
+    font-size: 18px;
+}
+
+.curso-ruta form {
+    margin-top: 14px;
+}
+
+.curso-ruta input[type="number"] {
+    max-width: 140px;
+    margin-bottom: 10px;
+}
+
+@media (max-width: 600px) {
+    .contenedor-rutas {
+        margin: 20px auto;
+    }
+
+    .tarjeta-ruta {
+        padding: 18px;
+    }
+
+    .progreso-ruta-resumen {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .accion-ruta {
+        width: 100%;
+    }
+
+    button {
+        width: 100%;
+    }
+
+    .curso-ruta input[type="number"] {
+        max-width: 100%;
+    }
+}
+.curso-ruta-imagen { display: block; width: 100%; max-width: 360px; aspect-ratio: 16 / 9; margin: 0 0 12px; object-fit: cover; border-radius: 10px; background: #e8eef7; }
+
+.pagina-rutas-estudiante {
+    --ruta-tinta: #16202e;
+    --ruta-suave: #5b6678;
+    --ruta-linea: #dde3ec;
+    --ruta-azul: #0d6efd;
+    background: #eef1f6;
+    color: var(--ruta-tinta);
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.pagina-rutas-estudiante .contenedor-rutas {
+    width: min(1100px, calc(100% - 32px));
+    margin: 0 auto;
+    padding: 2rem 0 4rem;
+}
+
+.pagina-rutas-estudiante .encabezado-rutas {
+    margin-bottom: 1.5rem;
+    padding: clamp(1.5rem, 4vw, 2.4rem);
+    border: 1px solid #23344c;
+    border-radius: 20px;
+    background: linear-gradient(125deg, #0f1b2d 0%, #183b70 100%);
+    color: #fff;
+    box-shadow: 0 14px 32px rgb(15 27 45 / 12%);
+}
+
+.pagina-rutas-estudiante .encabezado-rutas .sobrelinea {
+    margin: 0 0 .45rem;
+    color: #9dc0ff;
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .09em;
+}
+
+.pagina-rutas-estudiante .encabezado-rutas h1 {
+    color: #fff;
+    font-size: clamp(1.9rem, 4vw, 2.6rem);
+    font-weight: 800;
+    letter-spacing: -.025em;
+}
+
+.pagina-rutas-estudiante .encabezado-rutas > p:not(.sobrelinea) {
+    max-width: 65ch;
+    color: #cfdaeb;
+}
+
+.pagina-rutas-estudiante .enlace-volver-rutas {
+    display: inline-flex;
+    margin-bottom: 1.1rem;
+    color: #d7e5ff;
+    font-weight: 700;
+}
+
+.pagina-rutas-estudiante .nivel-ruta {
+    display: inline-flex;
+    margin-top: .55rem;
+    padding: .3rem .75rem;
+    border: 1px solid rgb(255 255 255 / 28%);
+    border-radius: 999px;
+    background: rgb(255 255 255 / 10%);
+    color: #fff;
+    font-size: .85rem;
+    font-weight: 700;
+}
+
+.pagina-rutas-estudiante .lista-rutas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 1rem;
+}
+
+.pagina-rutas-estudiante .tarjeta-ruta {
+    margin: 0 0 1rem;
+    padding: 1.4rem;
+    border-color: var(--ruta-linea);
+    border-radius: 18px;
+    box-shadow: 0 5px 16px rgb(15 27 45 / 4%);
+    transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.pagina-rutas-estudiante .lista-rutas .tarjeta-ruta:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px rgb(15 27 45 / 9%);
+}
+
+.pagina-rutas-estudiante .tarjeta-ruta h2 {
+    margin: .8rem 0 .5rem;
+    color: #172a46;
+    font-size: 1.28rem;
+}
+
+.pagina-rutas-estudiante .lista-rutas .nivel-ruta {
+    margin: 0;
+    border-color: #c9dcff;
+    background: #eaf1ff;
+    color: #174b9f;
+}
+
+.pagina-rutas-estudiante .meta-ruta {
+    display: flex;
+    align-items: center;
+    gap: .45rem;
+    margin: 1rem 0 .25rem;
+    color: var(--ruta-suave);
+    font-size: .9rem;
+    font-weight: 600;
+}
+
+.pagina-rutas-estudiante .meta-ruta span {
+    color: var(--ruta-azul);
+    font-size: 1.1rem;
+}
+
+.pagina-rutas-estudiante .tarjeta-ruta .accion-ruta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 46px;
+    margin-top: 1rem;
+    border-radius: 11px;
+}
+
+.pagina-rutas-estudiante .progreso-ruta {
+    padding: 1.25rem;
+    border-color: var(--ruta-linea);
+    border-radius: 16px;
+    background: #fff;
+}
+
+.pagina-rutas-estudiante .curso-ruta {
+    padding: 1.25rem;
+    border-color: var(--ruta-linea);
+    border-radius: 16px;
+    background: #fff;
+}
+
+.pagina-rutas-estudiante .curso-ruta h3 {
+    color: #172a46;
+}
+
+.pagina-rutas-estudiante .barra-progreso span {
+    background: var(--ruta-azul);
+}
+
+.pagina-rutas-estudiante .curso-ruta .barra-progreso--curso span {
+    background: #2874e8;
+}
+
+.pagina-rutas-estudiante a:focus-visible {
+    outline: 3px solid #679af0;
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    .pagina-rutas-estudiante .contenedor-rutas {
+        width: min(100% - 24px, 1100px);
+        padding: 1.25rem 0 3rem;
+    }
+
+    .pagina-rutas-estudiante .encabezado-rutas {
+        border-radius: 16px;
+    }
+
+    .pagina-rutas-estudiante .lista-rutas .tarjeta-ruta {
+        padding: 1.15rem;
+    }
+
+    .pagina-rutas-estudiante .lista-rutas .accion-ruta {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pagina-rutas-estudiante .tarjeta-ruta {
+        transition: none;
+    }
+}
+
+/* ==========================================================
+   Ruta del estudiante: cursos con línea de tiempo vertical
+   ========================================================== */
+.pagina-rutas-estudiante .ruta-leyenda {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+    margin-top: 1rem;
+    color: #cfdaeb;
+    font-size: .85rem;
+}
+
+.pagina-rutas-estudiante .ruta-curso {
+    margin-bottom: 1.25rem;
+    padding: 1.25rem;
+    border: 1px solid var(--ruta-linea);
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 5px 16px rgb(15 27 45 / 4%);
+}
+
+.pagina-rutas-estudiante .ruta-curso-cabecera {
+    display: grid;
+    grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+    gap: 1.25rem;
+    align-items: center;
+}
+
+.pagina-rutas-estudiante .ruta-curso-imagen {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 12px;
+    background: #e8eef7;
+}
+
+.pagina-rutas-estudiante .ruta-curso-imagen--vacia {
+    display: grid;
+    place-items: center;
+    color: #2458a6;
+    font-size: 2.6rem;
+    font-weight: 800;
+}
+
+.pagina-rutas-estudiante .ruta-curso h2 {
+    margin: 0 0 .35rem;
+    font-size: 1.35rem;
+}
+
+.pagina-rutas-estudiante .ruta-curso h2 a {
+    color: #172a46;
+}
+
+.pagina-rutas-estudiante .ruta-insignia {
+    display: inline-block;
+    margin-left: .4rem;
+    padding: .15rem .6rem;
+    border-radius: 999px;
+    background: #e8f7ed;
+    color: #166534;
+    font-size: .78rem;
+    font-weight: 700;
+    vertical-align: middle;
+}
+
+.pagina-rutas-estudiante .ruta-curso-descripcion {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin: 0 0 .8rem;
+    color: var(--ruta-suave);
+}
+
+.pagina-rutas-estudiante .ruta-curso-conteo {
+    margin: .5rem 0 0;
+    color: var(--ruta-suave);
+    font-size: .9rem;
+    font-weight: 600;
+}
+
+.pagina-rutas-estudiante .ruta-curso .accion-ruta {
+    margin-top: .75rem;
+}
+
+.pagina-rutas-estudiante .ruta-detalle {
+    margin-top: 1.2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--ruta-linea);
+}
+
+.pagina-rutas-estudiante .ruta-detalle > summary {
+    margin-bottom: 1rem;
+    color: #174b9f;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.pagina-rutas-estudiante .ruta-vacio {
+    margin: .5rem 0 0;
+    color: var(--ruta-suave);
+    font-size: .9rem;
+}
+
+/* Líneas verticales y círculos */
+.pagina-rutas-estudiante .ruta-linea {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.pagina-rutas-estudiante .ruta-nodo {
+    position: relative;
+    padding: 0 0 1rem 2.3rem;
+}
+
+.pagina-rutas-estudiante .ruta-nodo:last-child {
+    padding-bottom: 0;
+}
+
+.pagina-rutas-estudiante .ruta-nodo::before {
+    content: "";
+    position: absolute;
+    left: calc(.7rem - 1.5px);
+    top: 1.7rem;
+    bottom: -.15rem;
+    width: 3px;
+    border-radius: 2px;
+    background: #d3dbe8;
+}
+
+.pagina-rutas-estudiante .ruta-nodo:last-child::before {
+    display: none;
+}
+
+.pagina-rutas-estudiante .ruta-nodo--hecho::before {
+    background: #22a35a;
+}
+
+.pagina-rutas-estudiante .ruta-nodo > .ruta-linea {
+    margin-top: .8rem;
+}
+
+.pagina-rutas-estudiante .ruta-circulo {
+    position: absolute;
+    z-index: 1;
+    left: 0;
+    top: .1rem;
+    display: grid;
+    place-items: center;
+    width: 1.4rem;
+    height: 1.4rem;
+    border: 3px solid #b9c5d9;
+    border-radius: 50%;
+    background: #fff;
+    color: #fff;
+    font-size: .78rem;
+    font-style: normal;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.pagina-rutas-estudiante .ruta-circulo--hecho {
+    border-color: #22a35a;
+    background: #22a35a;
+}
+
+.pagina-rutas-estudiante .ruta-circulo--hecho::after {
+    content: "✓";
+}
+
+.pagina-rutas-estudiante .ruta-circulo--leyenda {
+    position: static;
+    display: inline-grid;
+    width: 1rem;
+    height: 1rem;
+    margin-right: .35rem;
+    border-width: 2px;
+    font-size: .6rem;
+    vertical-align: middle;
+}
+
+.pagina-rutas-estudiante .ruta-nodo-fila {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .3rem .8rem;
+    min-height: 1.5rem;
+}
+
+.pagina-rutas-estudiante .ruta-titulo-modulo,
+.pagina-rutas-estudiante .ruta-titulo-tema {
+    margin: 0;
+    color: #172a46;
+}
+
+.pagina-rutas-estudiante .ruta-titulo-modulo {
+    font-size: 1.08rem;
+}
+
+.pagina-rutas-estudiante .ruta-titulo-tema {
+    font-size: .98rem;
+}
+
+.pagina-rutas-estudiante .ruta-titulo-actividad {
+    color: #33445e;
+    font-size: .93rem;
+    overflow-wrap: anywhere;
+}
+
+.pagina-rutas-estudiante .ruta-conteo {
+    color: var(--ruta-suave);
+    font-size: .82rem;
+    font-weight: 700;
+}
+
+.pagina-rutas-estudiante .ruta-accion-mini {
+    padding: .15rem .7rem;
+    border-radius: 999px;
+    background: #eaf1ff;
+    color: #174b9f;
+    font-size: .8rem;
+}
+
+.pagina-rutas-estudiante .ruta-accion-mini:hover {
+    background: #d9e7ff;
+    text-decoration: none;
+}
+
+@media (max-width: 700px) {
+    .pagina-rutas-estudiante .ruta-curso-cabecera {
+        grid-template-columns: 1fr;
+    }
+
+    .pagina-rutas-estudiante .ruta-curso .accion-ruta {
+        width: 100%;
+    }
+}
+
+/* ==========================================================
+   Módulos y temas desplegables (contraer / expandir)
+   ========================================================== */
+.pagina-rutas-estudiante .ruta-colapsable > summary {
+    list-style: none;
+    cursor: pointer;
+    flex-wrap: nowrap;
+    padding: .1rem .4rem;
+    margin: -.1rem -.4rem;
+    border-radius: 10px;
+    transition: background .15s ease;
+}
+
+.pagina-rutas-estudiante .ruta-colapsable > summary::-webkit-details-marker {
+    display: none;
+}
+
+.pagina-rutas-estudiante .ruta-colapsable > summary:hover {
+    background: #eaf1ff;
+}
+
+.pagina-rutas-estudiante .ruta-colapsable > summary:focus-visible {
+    outline: 3px solid #679af0;
+    outline-offset: 2px;
+}
+
+.pagina-rutas-estudiante .ruta-resumen > :first-child {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.pagina-rutas-estudiante .ruta-resumen .ruta-conteo {
+    flex: none;
+}
+
+.pagina-rutas-estudiante .ruta-flecha {
+    flex: none;
+    width: .6rem;
+    height: .6rem;
+    margin: -.2rem .2rem 0 0;
+    border-right: 2px solid #174b9f;
+    border-bottom: 2px solid #174b9f;
+    transform: rotate(45deg);
+    transition: transform .2s ease, margin .2s ease;
+}
+
+.pagina-rutas-estudiante .ruta-colapsable[open] > summary .ruta-flecha {
+    margin-top: .25rem;
+    transform: rotate(-135deg);
+}
+
+/* Lista anidada dentro del desplegable (antes iba directa bajo el nodo) */
+.pagina-rutas-estudiante .ruta-colapsable > .ruta-linea,
+.pagina-rutas-estudiante .ruta-colapsable > .ruta-vacio {
+    margin-top: .8rem;
+}
+
+/* Botones Expandir todo / Contraer todo */
+.pagina-rutas-estudiante .ruta-herramientas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin: 0 0 1rem;
+}
+
+.pagina-rutas-estudiante .ruta-boton-mini {
+    width: auto;
+    padding: .25rem .85rem;
+    border: 1px solid #174b9f;
+    border-radius: 999px;
+    background: #fff;
+    color: #174b9f;
+    font-size: .82rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.pagina-rutas-estudiante .ruta-boton-mini:hover {
+    background: #174b9f;
+    color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pagina-rutas-estudiante .ruta-flecha,
+    .pagina-rutas-estudiante .ruta-colapsable > summary {
+        transition: none;
+    }
+}

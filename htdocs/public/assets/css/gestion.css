@@ -1,0 +1,599 @@
+:root {
+    --kh-abismo: #0a1b4a;
+    --kh-marino: #12307a;
+    --kh-cobalto: #1f4fd8;
+    --kh-cobalto-osc: #163bb0;
+    --kh-celeste: #4cc3f5;
+    --kh-celeste-suave: #d9f1fc;
+    --kh-hielo: #eef4fc;
+    --kh-panel: #ffffff;
+    --kh-linea: #c9d8ee;
+    --kh-texto: #0f1f45;
+    --kh-texto-suave: #5a6b91;
+    --kh-radio: 10px;
+    --kh-sombra: 0 1px 2px rgba(10, 27, 74, .08), 0 4px 14px rgba(10, 27, 74, .06);
+}
+
+/* Base compartida de las vistas de administración */
+body.kh-gestion-body {
+    min-height: 100vh;
+    background: var(--kh-hielo) !important;
+    color: var(--kh-texto);
+    font-family: "Segoe UI", "Helvetica Neue", Arial, system-ui, sans-serif;
+}
+
+.kh-gestion-body :focus-visible {
+    outline: 3px solid var(--kh-celeste);
+    outline-offset: 2px;
+}
+
+.kh-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    color: #fff;
+    background: linear-gradient(90deg, var(--kh-abismo), var(--kh-marino));
+    border-bottom: 3px solid var(--kh-celeste);
+}
+
+.kh-topbar-inner {
+    display: flex;
+    min-height: 64px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: .65rem 1.25rem;
+}
+
+.kh-titulo-bloque { min-width: 0; }
+
+.kh-titulo {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    margin: 0;
+    color: #fff;
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: .01em;
+}
+
+.kh-titulo .bi { color: var(--kh-celeste); }
+
+.kh-topbar-subtitulo {
+    margin: .2rem 0 0 1.9rem;
+    color: #cfe0ff;
+    font-size: .84rem;
+}
+
+.kh-topbar-subtitulo strong { color: #fff; }
+
+.kh-topbar .btn-outline-secondary,
+.kh-back-link {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: .35rem;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, .45);
+    border-radius: 8px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.kh-topbar .btn-outline-secondary:hover,
+.kh-back-link:hover {
+    color: var(--kh-abismo);
+    background: #fff;
+    border-color: #fff;
+}
+
+.kh-back-link { padding: .375rem .75rem; }
+
+.kh-topbar-controles {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: .55rem;
+}
+
+.kh-selector-curso {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    margin: 0;
+}
+
+.kh-selector-curso .form-label { color: #cfe0ff; }
+.kh-selector-curso .form-select { min-width: 190px; max-width: 320px; }
+
+.kh-gestion-main.container {
+    width: 100%;
+    max-width: none;
+    padding: 1rem 1.25rem 2rem !important;
+}
+
+/* Paneles, formularios y tablas */
+.kh-panel {
+    min-width: 0;
+    overflow: hidden;
+    background: var(--kh-panel);
+    border: 1px solid var(--kh-linea);
+    border-radius: var(--kh-radio);
+    box-shadow: var(--kh-sombra);
+}
+
+.kh-panel-cabecera {
+    display: flex;
+    align-items: center;
+    min-height: 45px;
+    padding: .75rem 1rem;
+    background: linear-gradient(180deg, #f7faff, #eef4fc);
+    border: 0;
+    border-bottom: 1px solid var(--kh-linea);
+}
+
+.kh-panel-cabecera h2 {
+    display: flex;
+    align-items: center;
+    gap: .45rem;
+    margin: 0;
+    color: var(--kh-abismo);
+    font-size: .98rem;
+    font-weight: 700;
+}
+
+.kh-panel-cabecera h2 .bi { color: var(--kh-cobalto); }
+
+.kh-panel .card-body:not(.p-0) { padding: 1rem; }
+.kh-panel .form-label { color: var(--kh-marino); font-size: .9rem; font-weight: 650; }
+
+.kh-gestion-body .form-control,
+.kh-gestion-body .form-select {
+    min-height: 39px;
+    color: var(--kh-texto);
+    background-color: #fff;
+    border: 1px solid var(--kh-linea);
+    border-radius: 8px;
+}
+
+.kh-gestion-body textarea.form-control { min-height: 92px; }
+
+.kh-gestion-body .form-control:focus,
+.kh-gestion-body .form-select:focus {
+    border-color: var(--kh-cobalto);
+    box-shadow: 0 0 0 .2rem rgba(31, 79, 216, .15);
+}
+
+.kh-gestion-body .form-check-input:checked {
+    background-color: var(--kh-cobalto);
+    border-color: var(--kh-cobalto);
+}
+
+.kh-gestion-body .form-text { color: var(--kh-texto-suave); }
+.kh-panel .bg-light { background: #f7faff !important; }
+.kh-panel .img-thumbnail { border-color: var(--kh-linea); border-radius: 8px; }
+
+.kh-gestion-body .btn {
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.kh-gestion-body .btn-primary {
+    color: #fff;
+    background: var(--kh-cobalto);
+    border-color: var(--kh-cobalto);
+}
+
+.kh-gestion-body .btn-primary:hover {
+    background: var(--kh-cobalto-osc);
+    border-color: var(--kh-cobalto-osc);
+}
+
+.kh-gestion-body .btn-outline-primary {
+    color: var(--kh-cobalto);
+    border-color: #9db5ef;
+}
+
+.kh-gestion-body .btn-outline-primary:hover {
+    color: #fff;
+    background: var(--kh-cobalto);
+    border-color: var(--kh-cobalto);
+}
+
+.kh-panel .table-responsive { border-radius: 0 0 var(--kh-radio) var(--kh-radio); }
+.kh-panel .table { --bs-table-color: var(--kh-texto); --bs-table-hover-bg: #f3f7ff; margin: 0; }
+.kh-panel .table thead th {
+    padding: .8rem .75rem;
+    color: var(--kh-abismo);
+    background: #f2f6fd;
+    border-bottom: 1px solid var(--kh-linea);
+    font-size: .84rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.kh-panel .table tbody td { padding: .75rem; border-color: #e6edf7; vertical-align: middle; }
+.kh-panel .table tbody tr:last-child td { border-bottom: 0; }
+.kh-panel .table tbody td strong { color: var(--kh-abismo); }
+.kh-panel .table img { border: 1px solid var(--kh-linea); object-fit: cover; }
+.kh-panel .text-muted { color: var(--kh-texto-suave) !important; }
+.kh-gestion-body .alert { border-radius: var(--kh-radio); box-shadow: 0 1px 3px rgba(10, 27, 74, .04); }
+
+/* Seguimiento académico, resultados y logros */
+.kh-progreso .card,
+.kh-resultados .card,
+.kh-logros .card {
+    background: var(--kh-panel);
+    border-color: var(--kh-linea);
+    border-radius: var(--kh-radio);
+    box-shadow: var(--kh-sombra);
+}
+
+.kh-resultados .kh-page-topbar,
+.kh-logros .kh-page-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    min-height: 64px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+    margin: -1rem -1.25rem 1rem !important;
+    padding: .65rem 1.25rem;
+    color: #fff;
+    background: linear-gradient(90deg, var(--kh-abismo), var(--kh-marino));
+    border-bottom: 3px solid var(--kh-celeste);
+}
+
+.kh-logros .kh-page-topbar { flex-wrap: wrap; }
+
+.kh-resultados .kh-page-topbar h1,
+.kh-logros .kh-page-topbar h1 {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    margin: 0;
+    color: #fff;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.kh-resultados .kh-page-topbar h1 .bi,
+.kh-logros .kh-page-topbar h1 .bi { color: var(--kh-celeste); }
+.kh-resultados .kh-page-topbar .text-primary { color: #cfe0ff !important; font-size: .75rem; font-weight: 700; letter-spacing: .08em; }
+.kh-resultados .kh-page-topbar .text-muted { color: #cfe0ff !important; }
+
+.kh-resultados .kh-page-topbar .btn-outline-secondary,
+.kh-logros .kh-page-topbar .btn-outline-secondary {
+    color: #fff;
+    border-color: rgba(255, 255, 255, .45);
+}
+
+.kh-resultados .kh-page-topbar .btn-outline-secondary:hover,
+.kh-logros .kh-page-topbar .btn-outline-secondary:hover {
+    color: var(--kh-abismo);
+    background: #fff;
+    border-color: #fff;
+}
+
+.kh-progreso details.kh-progreso-curso { overflow: hidden; }
+.kh-progreso .kh-progreso-curso > summary {
+    color: var(--kh-abismo);
+    background: linear-gradient(180deg, #f7faff, #eef4fc) !important;
+    border-color: var(--kh-linea);
+    cursor: pointer;
+}
+
+.kh-progreso .kh-progreso-curso > summary::marker { color: var(--kh-cobalto); }
+.kh-progreso .progress { height: .7rem; background: #e3ebf8; border-radius: 999px; }
+.kh-progreso .progress-bar { background: linear-gradient(90deg, var(--kh-cobalto), var(--kh-celeste)); border-radius: inherit; }
+.kh-progreso .display-6 { color: var(--kh-cobalto); font-weight: 750; }
+.kh-progreso .table-responsive form { background: #f7faff; border-bottom: 1px solid var(--kh-linea); }
+
+.kh-resultados .kh-seccion-titulo {
+    display: flex;
+    align-items: center;
+    gap: .45rem;
+    color: var(--kh-abismo);
+    font-weight: 700;
+}
+
+.kh-resultados .kh-seccion-titulo .bi { color: var(--kh-cobalto); }
+.kh-resultados .table { --bs-table-color: var(--kh-texto); --bs-table-hover-bg: #f3f7ff; margin: 0; }
+.kh-resultados .table thead th { padding: .8rem .75rem; color: var(--kh-abismo); background: #f2f6fd; border-bottom: 1px solid var(--kh-linea); font-size: .84rem; font-weight: 700; white-space: nowrap; }
+.kh-resultados .table tbody td { padding: .75rem; border-color: #e6edf7; vertical-align: middle; }
+.kh-resultados .table a { color: var(--kh-cobalto); font-weight: 650; text-decoration: none; }
+.kh-resultados .table a:hover { color: var(--kh-cobalto-osc); text-decoration: underline; }
+.kh-resultados .respuesta-imagen { max-width: 120px; max-height: 90px; border-radius: 8px; }
+
+.kh-logros .input-group-text { color: var(--kh-marino); background: #f2f6fd; border-color: var(--kh-linea); }
+.kh-logros .js-emoji { min-width: 38px; }
+.kh-logros .card-body > form[onsubmit] { margin: 0; }
+
+/* Vista de Actividades, que conserva sus controles y tarjetas propios */
+.kh-gestion-actividades .contenedor-actividades {
+    width: 100%;
+    max-width: 1680px;
+    margin: 0 auto;
+    padding: 1rem 1.25rem 2rem;
+}
+
+.kh-gestion-actividades .encabezado-actividades { margin: 0 0 1rem; }
+.kh-gestion-actividades .encabezado-actividades h1 { color: var(--kh-abismo); font-size: 1.35rem; }
+.kh-gestion-actividades .encabezado-actividades p { color: var(--kh-texto-suave); }
+
+.kh-gestion-actividades .formulario-actividad {
+    overflow: hidden;
+    margin-bottom: 1rem;
+    padding: 0;
+    background: var(--kh-panel);
+    border: 1px solid var(--kh-linea);
+    border-radius: var(--kh-radio);
+    box-shadow: var(--kh-sombra);
+}
+
+.kh-gestion-actividades .formulario-actividad > h2 {
+    margin: 0;
+    padding: .8rem 1rem;
+    color: var(--kh-abismo);
+    background: linear-gradient(180deg, #f7faff, #eef4fc);
+    border-bottom: 1px solid var(--kh-linea);
+    font-size: .98rem;
+    font-weight: 700;
+}
+
+.kh-gestion-actividades .formulario-actividad > form { padding: 1rem; }
+.kh-gestion-actividades .formulario-actividad-grid { gap: .9rem; }
+.kh-gestion-actividades .formulario-actividad-grid label { color: var(--kh-marino); font-size: .9rem; }
+
+.kh-gestion-actividades .formulario-actividad-grid input,
+.kh-gestion-actividades .formulario-actividad-grid select,
+.kh-gestion-actividades .formulario-actividad-grid textarea,
+.kh-gestion-actividades .fila-juego-config input {
+    color: var(--kh-texto);
+    background: #fff;
+    border: 1px solid var(--kh-linea);
+    border-radius: 8px;
+}
+
+.kh-gestion-actividades .formulario-actividad-grid input:focus,
+.kh-gestion-actividades .formulario-actividad-grid select:focus,
+.kh-gestion-actividades .formulario-actividad-grid textarea:focus,
+.kh-gestion-actividades .fila-juego-config input:focus {
+    border-color: var(--kh-cobalto);
+    box-shadow: 0 0 0 .2rem rgba(31, 79, 216, .15);
+    outline: 0;
+}
+
+.kh-gestion-actividades .grupo-tiempo,
+.kh-gestion-actividades .contenido-juego {
+    border-color: var(--kh-linea);
+    border-radius: 8px;
+    background: #f7faff;
+}
+
+.kh-gestion-actividades .grupo-tiempo legend,
+.kh-gestion-actividades .campos-juego h3 { color: var(--kh-abismo); }
+.kh-gestion-actividades .modo-contenido { border-color: var(--kh-linea); }
+.kh-gestion-actividades .modo-tiempo input:checked + .modo-contenido { border-color: var(--kh-cobalto); background: #eaf0ff; }
+.kh-gestion-actividades .btn-crear-actividad { background: var(--kh-cobalto); border-radius: 8px; }
+.kh-gestion-actividades .btn-crear-actividad:hover { background: var(--kh-cobalto-osc); }
+
+.kh-gestion-actividades .lista-actividades { gap: 1rem; margin-top: 1rem; }
+.kh-gestion-actividades .tarjeta-actividad,
+.kh-gestion-actividades .sin-actividades {
+    padding: 1rem;
+    background: #fff;
+    border: 1px solid var(--kh-linea);
+    border-radius: var(--kh-radio);
+    box-shadow: var(--kh-sombra);
+}
+
+.kh-gestion-actividades .tarjeta-actividad:hover { box-shadow: 0 5px 18px rgba(10, 27, 74, .11); }
+.kh-gestion-actividades .tarjeta-actividad h2,
+.kh-gestion-actividades .sin-actividades h2 { color: var(--kh-abismo); }
+.kh-gestion-actividades .actividad-tipo { color: var(--kh-abismo); background: var(--kh-celeste-suave); }
+.kh-gestion-actividades .actividad-informacion {
+    display: grid;
+    gap: .5rem;
+    margin-top: .7rem;
+    padding-top: .75rem;
+    border-top: 1px solid var(--kh-linea);
+}
+
+.kh-gestion-actividades .dato-actividad {
+    display: flex;
+    justify-content: space-between;
+    gap: .75rem;
+    color: var(--kh-texto-suave);
+    font-size: .9rem;
+}
+
+.kh-gestion-actividades .dato-actividad strong { color: var(--kh-marino); }
+.kh-gestion-actividades .btn-resolver { background: var(--kh-cobalto); border-radius: 8px; }
+.kh-gestion-actividades .btn-resolver:hover { background: var(--kh-cobalto-osc); }
+.kh-gestion-actividades .btn-editar-actividad { color: var(--kh-cobalto); border-color: #c9d8ee; border-radius: 8px; }
+.kh-gestion-actividades .mensaje-exito,
+.kh-gestion-actividades .mensaje-error,
+.kh-gestion-actividades .mensaje-info { border-radius: 8px; }
+
+@media (max-width: 767.98px) {
+    .kh-topbar { position: static; }
+    .kh-topbar-inner { align-items: flex-start; flex-wrap: wrap; padding: .75rem 1rem; }
+    .kh-topbar-controles { width: 100%; justify-content: flex-start; }
+    .kh-selector-curso { flex: 1 1 100%; }
+    .kh-selector-curso .form-select { flex: 1 1 auto; min-width: 0; max-width: none; }
+    .kh-gestion-main.container,
+    .kh-gestion-actividades .contenedor-actividades { padding: .75rem !important; }
+    .kh-gestion-actividades .contenedor-actividades { padding-top: 1rem !important; }
+    .kh-resultados .kh-page-topbar,
+    .kh-logros .kh-page-topbar { position: static; margin: -.75rem -.75rem 1rem !important; padding: .75rem; }
+    .kh-gestion-actividades .formulario-actividad-grid,
+    .kh-gestion-actividades .lista-actividades { grid-template-columns: minmax(0, 1fr); }
+    .kh-gestion-actividades .grupo-tiempo .modos-tiempo { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .kh-gestion-body * { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+}
+
+/* ======================================================================
+   BeatCell · Gestión académica: cursos, módulos y temas
+   Mejoras visuales sin modificar formularios ni comportamiento PHP.
+   ====================================================================== */
+
+.kh-gestion-body {
+    background:
+        radial-gradient(circle at 12% 8%, rgba(76, 195, 245, .18), transparent 30%),
+        radial-gradient(circle at 88% 24%, rgba(31, 79, 216, .10), transparent 32%),
+        linear-gradient(135deg, #eaf5ff 0%, #f4f8ff 48%, #e5f2ff 100%) !important;
+    background-attachment: fixed !important;
+}
+
+.kh-gestion-body .kh-gestion-main {
+    animation: kh-gestion-aparecer .45s ease both;
+}
+
+.kh-gestion-body .kh-panel {
+    background: rgba(255, 255, 255, .88);
+    border: 1px solid rgba(159, 190, 232, .72);
+    box-shadow: 0 8px 24px rgba(13, 48, 105, .08),
+                0 2px 6px rgba(13, 48, 105, .04);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: transform .24s ease, box-shadow .24s ease, border-color .24s ease;
+}
+
+.kh-gestion-body .kh-panel:hover {
+    border-color: rgba(76, 195, 245, .8);
+    box-shadow: 0 13px 30px rgba(13, 48, 105, .12),
+                0 3px 9px rgba(13, 48, 105, .06);
+}
+
+.kh-gestion-body .kh-panel-cabecera {
+    background: linear-gradient(110deg, rgba(225, 242, 255, .98), rgba(239, 247, 255, .94));
+    border-bottom-color: rgba(159, 190, 232, .65);
+}
+
+.kh-gestion-body .kh-panel-cabecera h2 {
+    letter-spacing: .01em;
+}
+
+.kh-gestion-body .kh-panel-cabecera h2 .bi {
+    filter: drop-shadow(0 2px 3px rgba(31, 79, 216, .16));
+}
+
+.kh-gestion-body .form-control,
+.kh-gestion-body .form-select {
+    transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
+}
+
+.kh-gestion-body .form-control:hover,
+.kh-gestion-body .form-select:hover {
+    border-color: #91b9ec;
+}
+
+.kh-gestion-body .btn {
+    transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease;
+}
+
+.kh-gestion-body .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(20, 65, 145, .14);
+}
+
+.kh-gestion-body .btn:active {
+    transform: translateY(0) scale(.98);
+}
+
+.kh-gestion-body .kh-panel .table tbody tr {
+    transition: background-color .18s ease, box-shadow .18s ease;
+}
+
+.kh-gestion-body .kh-panel .table tbody tr:hover {
+    background: rgba(218, 239, 255, .58);
+}
+
+.kh-gestion-body .kh-panel .table tbody td {
+    transition: color .18s ease;
+}
+
+.kh-gestion-body .kh-topbar {
+    background: linear-gradient(105deg, #081b4b 0%, #12377f 58%, #14558e 100%);
+    box-shadow: 0 5px 18px rgba(8, 27, 75, .16);
+}
+
+.kh-gestion-body .kh-topbar .btn-outline-secondary {
+    transition: color .2s ease, background-color .2s ease, transform .2s ease;
+}
+
+.kh-gestion-body .kh-topbar .btn-outline-secondary:hover {
+    transform: translateY(-2px);
+}
+
+@keyframes kh-gestion-aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .kh-gestion-body .kh-panel:hover {
+        transform: translateY(-3px);
+    }
+}
+
+@media (max-width: 767.98px) {
+    .kh-gestion-body .kh-panel:hover {
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .kh-gestion-body .kh-gestion-main,
+    .kh-gestion-body .kh-panel,
+    .kh-gestion-body .btn,
+    .kh-gestion-body .form-control,
+    .kh-gestion-body .form-select {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* Gestión de logros: misma presentación de Cursos, Módulos y Temas. */
+.kh-gestion-logros .kh-gestion-main {
+    max-width: 1600px;
+}
+
+.kh-gestion-logros .kh-panel {
+    border-radius: 14px;
+}
+
+.kh-gestion-logros .kh-panel-cabecera h2 {
+    font-size: .98rem;
+}
+
+.kh-gestion-logros .kh-panel .table tbody td {
+    vertical-align: middle;
+}
+
+.kh-gestion-logros .kh-panel .table img {
+    border-radius: 9px;
+}
+
+@media (max-width: 767.98px) {
+    .kh-gestion-logros .kh-gestion-main {
+        padding: .75rem !important;
+    }
+}
+

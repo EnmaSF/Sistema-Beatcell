@@ -1,0 +1,115 @@
+/* Nube de aviso del Asistente BeatCell
+   Ajusta la posición con estas variables si queda desalineada. */
+.chatbot {
+	--aviso-derecha: 96px;   /* distancia al borde derecho (ancho de la mascota + aire) */
+	--aviso-abajo: 40px;     /* distancia al borde inferior */
+	--aviso-acento: #f20b37;
+	--aviso-tinta: #171923;
+}
+
+.chatbot-aviso {
+	position: fixed;
+	right: var(--aviso-derecha);
+	bottom: var(--aviso-abajo);
+	z-index: 9998;
+	display: flex;
+	align-items: flex-start;
+	max-width: min(230px, calc(100vw - var(--aviso-derecha) - 16px));
+	background: #fff;
+	color: var(--aviso-tinta);
+	border: 2px solid var(--aviso-tinta);
+	border-radius: 18px 18px 4px 18px;
+	box-shadow: 0 10px 24px rgba(17, 18, 26, 0.18);
+	font: 600 14px/1.35 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+	transform-origin: 100% 100%;
+	transform: translateX(10px) scale(0.85);
+	transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.2, 1.4, 0.4, 1), visibility 0s linear 0.28s;
+}
+
+.chatbot-aviso.is-visible {
+	opacity: 1;
+	visibility: visible;
+	pointer-events: auto;
+	transform: none;
+	transition-delay: 0s;
+}
+
+/* Colita que apunta a la mascota */
+.chatbot-aviso::after {
+	content: "";
+	position: absolute;
+	right: -8px;
+	bottom: 12px;
+	width: 12px;
+	height: 12px;
+	background: #fff;
+	border-top: 2px solid var(--aviso-tinta);
+	border-right: 2px solid var(--aviso-tinta);
+	transform: rotate(45deg);
+}
+
+.chatbot-aviso-texto {
+	appearance: none;
+	flex: 1;
+	margin: 0;
+	padding: 11px 6px 11px 14px;
+	background: none;
+	border: 0;
+	color: inherit;
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+}
+
+.chatbot-aviso-cerrar {
+	appearance: none;
+	flex: none;
+	width: 28px;
+	height: 28px;
+	margin: 3px 3px 0 0;
+	background: none;
+	border: 0;
+	border-radius: 50%;
+	color: #6b6f80;
+	font-size: 18px;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.chatbot-aviso-cerrar:hover {
+	background: #f1f1f5;
+	color: var(--aviso-tinta);
+}
+
+.chatbot-aviso-texto:focus-visible,
+.chatbot-aviso-cerrar:focus-visible {
+	outline: 3px solid var(--aviso-acento);
+	outline-offset: 1px;
+	border-radius: 12px;
+}
+
+/* La mascota da un saltito cuando aparece una nube */
+.chatbot-burbuja.chatbot-burbuja--llamando {
+	animation: chatbot-llamar 0.9s ease-in-out 1;
+}
+
+@keyframes chatbot-llamar {
+	0%, 100% { transform: translateY(0) rotate(0); }
+	20% { transform: translateY(-8px) rotate(-6deg); }
+	40% { transform: translateY(0) rotate(4deg); }
+	60% { transform: translateY(-4px) rotate(-3deg); }
+	80% { transform: translateY(0) rotate(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.chatbot-aviso {
+		transform: none;
+		transition: opacity 0.15s linear, visibility 0s linear 0.15s;
+	}
+	.chatbot-burbuja.chatbot-burbuja--llamando {
+		animation: none;
+	}
+}
